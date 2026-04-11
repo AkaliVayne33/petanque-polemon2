@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TITRE DE L'ARTICLE — Pétanque Plomelin</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <header>
+    <nav>
+      <a href="../index.html" class="logo">Pétanque <span>Plomelin</span></a>
+      <button class="burger" id="burger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul id="nav-menu">
+        <li><a href="../index.html">Accueil</a></li>
+        <li><a href="index.html" class="active">Blog</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Modifier le titre et la date ici -->
+  <div class="article-hero">
+    <div class="container">
+      <h1>TITRE DE L'ARTICLE</h1>
+      <p class="article-meta">JJ mois AAAA · Catégorie</p>
+    </div>
+  </div>
+
+  <section class="article-contenu">
+    <div class="article-corps">
+
+      <!-- Écrire le contenu ici -->
+      <p>Premier paragraphe de l'article...</p>
+
+      <h2>Sous-titre de section</h2>
+      <p>Suite du contenu...</p>
+
+      <!-- Exemple de liste -->
+      <ul>
+        <li>Point 1</li>
+        <li>Point 2</li>
+      </ul>
+
+    </div>
+  </section>
+
+  <div class="retour-blog container">
+    <a href="index.html" class="lien-lire">← Retour au blog</a>
+  </div>
+
+  <footer>
+    <p>
+      <strong style="color:#fff;">Pétanque Plomelin</strong><br>
+      Boulodrome municipal · 29700 Plomelin · Finistère<br>
+      <a href="mailto:contact@petanque-plomelin.fr">contact@petanque-plomelin.fr</a>
+    </p>
+    <p style="margin-top:1rem; font-size:0.78rem; opacity:0.6;">
+      &copy; 2026 Pétanque Plomelin — Tous droits réservés
+    </p>
+  </footer>
+
+  <script>
+    document.getElementById('burger').addEventListener('click', function() {
+      document.getElementById('nav-menu').classList.toggle('open');
+    });
+  </script>
+
+</body>
+</html>

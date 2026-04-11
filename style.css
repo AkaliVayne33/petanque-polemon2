@@ -1,0 +1,614 @@
+/* ============================================
+   PLOMELIN PETANQUE — Styles globaux
+   ============================================ */
+
+:root {
+  --bleu:    #1a3a5c;
+  --bleu-clair: #2e6da4;
+  --beige:   #f5f0e8;
+  --sable:   #d4c9a8;
+  --blanc:   #ffffff;
+  --texte:   #2c2c2c;
+  --gris:    #6b6b6b;
+  --radius:  6px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Georgia, 'Times New Roman', serif;
+  color: var(--texte);
+  background: var(--blanc);
+  line-height: 1.7;
+}
+
+/* ---- Typographie ---- */
+h1, h2, h3, h4 {
+  font-family: Georgia, serif;
+  color: var(--bleu);
+  line-height: 1.25;
+}
+
+p, li {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-size: 1rem;
+}
+
+a {
+  color: var(--bleu-clair);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* ---- Navigation ---- */
+header {
+  background: var(--bleu);
+  padding: 0 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+nav {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+.logo {
+  color: var(--blanc);
+  font-size: 1.3rem;
+  font-weight: bold;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+}
+
+.logo span {
+  color: var(--sable);
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+}
+
+nav ul a {
+  color: var(--sable);
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+nav ul a:hover,
+nav ul a.active {
+  color: var(--blanc);
+}
+
+/* Burger menu mobile */
+.burger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 4px;
+}
+
+.burger span {
+  display: block;
+  width: 26px;
+  height: 2px;
+  background: var(--sable);
+  transition: all 0.3s;
+}
+
+/* ---- Hero ---- */
+.hero {
+  background: linear-gradient(135deg, var(--bleu) 0%, #0f2540 100%);
+  color: var(--blanc);
+  text-align: center;
+  padding: 6rem 2rem 5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "🎯";
+  position: absolute;
+  font-size: 18rem;
+  opacity: 0.04;
+  top: -2rem;
+  right: -2rem;
+  line-height: 1;
+}
+
+.hero h1 {
+  color: var(--blanc);
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  margin-bottom: 1rem;
+}
+
+.hero .sous-titre {
+  color: var(--sable);
+  font-size: 1.15rem;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  margin-bottom: 2rem;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero .badge {
+  display: inline-block;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid var(--sable);
+  color: var(--sable);
+  padding: 0.4rem 1.2rem;
+  border-radius: 30px;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ---- Sections génériques ---- */
+section {
+  padding: 4rem 2rem;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.section-titre {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  margin-bottom: 0.5rem;
+}
+
+.section-trait {
+  width: 50px;
+  height: 3px;
+  background: var(--bleu-clair);
+  margin-bottom: 2rem;
+}
+
+/* ---- À propos ---- */
+.apropos {
+  background: var(--beige);
+}
+
+.apropos-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.apropos-texte p {
+  margin-bottom: 1rem;
+  color: #444;
+}
+
+.apropos-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.stat-card {
+  background: var(--blanc);
+  border: 1px solid var(--sable);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.stat-card .chiffre {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: var(--bleu);
+  display: block;
+  line-height: 1;
+  margin-bottom: 0.3rem;
+}
+
+.stat-card .label {
+  font-size: 0.85rem;
+  color: var(--gris);
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ---- Tournois ---- */
+.tournois {
+  background: var(--blanc);
+}
+
+.tournoi-liste {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.tournoi-item {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  background: var(--beige);
+  border-left: 4px solid var(--bleu-clair);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 1.2rem 1.5rem;
+}
+
+.tournoi-date {
+  text-align: center;
+  min-width: 56px;
+}
+
+.tournoi-date .jour {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: var(--bleu);
+  line-height: 1;
+  display: block;
+}
+
+.tournoi-date .mois {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--gris);
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  letter-spacing: 0.06em;
+}
+
+.tournoi-info h3 {
+  font-size: 1rem;
+  margin-bottom: 0.2rem;
+}
+
+.tournoi-info p {
+  font-size: 0.88rem;
+  color: var(--gris);
+}
+
+/* ---- Blog accueil ---- */
+.blog-home {
+  background: var(--beige);
+}
+
+.blog-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.blog-card {
+  background: var(--blanc);
+  border: 1px solid var(--sable);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  transition: box-shadow 0.2s;
+}
+
+.blog-card:hover {
+  box-shadow: 0 4px 16px rgba(26,58,92,0.12);
+}
+
+.blog-card .date-article {
+  font-size: 0.8rem;
+  color: var(--gris);
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  margin-bottom: 0.5rem;
+}
+
+.blog-card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.6rem;
+}
+
+.blog-card p {
+  font-size: 0.9rem;
+  color: #555;
+  margin-bottom: 1rem;
+}
+
+.lien-lire {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--bleu-clair);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.btn-voir-plus {
+  margin-top: 2rem;
+  text-align: center;
+}
+
+.btn {
+  display: inline-block;
+  background: var(--bleu);
+  color: var(--blanc);
+  padding: 0.75rem 2rem;
+  border-radius: var(--radius);
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  transition: background 0.2s;
+  border: none;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: var(--bleu-clair);
+  text-decoration: none;
+}
+
+/* ---- Contact ---- */
+.contact {
+  background: var(--blanc);
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.contact-infos p {
+  font-size: 0.95rem;
+  color: #444;
+  margin-bottom: 1.5rem;
+}
+
+.contact-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.contact-detail span {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-size: 0.92rem;
+  color: var(--texte);
+}
+
+.contact-detail strong {
+  color: var(--bleu);
+}
+
+/* Formulaire */
+.form-groupe {
+  margin-bottom: 1.2rem;
+}
+
+.form-groupe label {
+  display: block;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--bleu);
+  margin-bottom: 0.4rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.form-groupe input,
+.form-groupe textarea {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--sable);
+  border-radius: var(--radius);
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-size: 0.95rem;
+  color: var(--texte);
+  background: var(--beige);
+  transition: border-color 0.2s;
+  outline: none;
+}
+
+.form-groupe input:focus,
+.form-groupe textarea:focus {
+  border-color: var(--bleu-clair);
+  background: var(--blanc);
+}
+
+.form-groupe textarea {
+  height: 130px;
+  resize: vertical;
+}
+
+.form-message {
+  margin-top: 1rem;
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius);
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-size: 0.9rem;
+  display: none;
+}
+
+.form-message.succes {
+  background: #e8f5e9;
+  color: #2e7d32;
+  border: 1px solid #a5d6a7;
+  display: block;
+}
+
+.form-message.erreur {
+  background: #ffebee;
+  color: #c62828;
+  border: 1px solid #ef9a9a;
+  display: block;
+}
+
+/* ---- Footer ---- */
+footer {
+  background: var(--bleu);
+  color: var(--sable);
+  padding: 2rem;
+  text-align: center;
+}
+
+footer p {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-size: 0.85rem;
+  line-height: 1.8;
+}
+
+footer a {
+  color: var(--sable);
+}
+
+/* ---- Blog page liste ---- */
+.page-hero {
+  background: var(--bleu);
+  color: var(--blanc);
+  padding: 3rem 2rem;
+  text-align: center;
+}
+
+.page-hero h1 {
+  color: var(--blanc);
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+}
+
+.page-hero p {
+  color: var(--sable);
+  margin-top: 0.5rem;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+}
+
+.blog-liste {
+  background: var(--beige);
+  padding: 4rem 2rem;
+}
+
+.blog-liste-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+/* ---- Article ---- */
+.article-hero {
+  background: var(--bleu);
+  color: var(--blanc);
+  padding: 3rem 2rem;
+}
+
+.article-hero h1 {
+  color: var(--blanc);
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  max-width: 800px;
+}
+
+.article-meta {
+  color: var(--sable);
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-size: 0.88rem;
+  margin-top: 0.6rem;
+}
+
+.article-contenu {
+  padding: 3rem 2rem;
+  background: var(--blanc);
+}
+
+.article-corps {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.article-corps p {
+  margin-bottom: 1.3rem;
+  color: #3a3a3a;
+}
+
+.article-corps h2 {
+  font-size: 1.4rem;
+  margin: 2rem 0 0.8rem;
+}
+
+.article-corps h3 {
+  font-size: 1.15rem;
+  margin: 1.5rem 0 0.5rem;
+}
+
+.article-corps ul,
+.article-corps ol {
+  padding-left: 1.5rem;
+  margin-bottom: 1.3rem;
+}
+
+.article-corps li {
+  margin-bottom: 0.4rem;
+}
+
+.retour-blog {
+  padding: 1.5rem 2rem;
+  background: var(--beige);
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 768px) {
+  nav ul {
+    display: none;
+    flex-direction: column;
+    gap: 0;
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+    background: var(--bleu);
+    padding: 1rem 2rem;
+  }
+
+  nav ul.open {
+    display: flex;
+  }
+
+  nav ul a {
+    display: block;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .burger {
+    display: flex;
+  }
+
+  .apropos-grid,
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .apropos-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .hero {
+    padding: 4rem 1.5rem 3.5rem;
+  }
+}

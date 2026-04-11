@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog — Pétanque Plomelin</title>
+  <meta name="description" content="Toutes les actualités du club de pétanque de Plomelin.">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <header>
+    <nav>
+      <a href="../index.html" class="logo">Pétanque <span>Plomelin</span></a>
+      <button class="burger" id="burger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul id="nav-menu">
+        <li><a href="../index.html">Accueil</a></li>
+        <li><a href="index.html" class="active">Blog</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="page-hero">
+    <div class="container">
+      <h1>Le blog du club</h1>
+      <p>Comptes-rendus de tournois, actualités, et vie du club</p>
+    </div>
+  </div>
+
+  <section class="blog-liste">
+    <div class="container">
+      <div class="blog-liste-grid">
+
+        <div class="blog-card">
+          <p class="date-article">8 avril 2026</p>
+          <h3>Retour sur le concours de Pâques</h3>
+          <p>Beau soleil, belle ambiance et bonne participation pour cette édition printanière. Résultats et photos.</p>
+          <a href="concours-paques-2026.html" class="lien-lire">Lire la suite →</a>
+        </div>
+
+        <div class="blog-card">
+          <p class="date-article">22 mars 2026</p>
+          <h3>Assemblée générale 2026</h3>
+          <p>Compte-rendu de l'AG annuelle, élection du nouveau bureau et programme de la saison.</p>
+          <a href="ag-2026.html" class="lien-lire">Lire la suite →</a>
+        </div>
+
+        <div class="blog-card">
+          <p class="date-article">14 février 2026</p>
+          <h3>Bienvenue aux nouveaux membres</h3>
+          <p>Cette saison, plusieurs nouvelles têtes ont rejoint le club. On les présente !</p>
+          <a href="nouveaux-membres-2026.html" class="lien-lire">Lire la suite →</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>
+      <strong style="color:#fff;">Pétanque Plomelin</strong><br>
+      Boulodrome municipal · 29700 Plomelin · Finistère<br>
+      <a href="mailto:contact@petanque-plomelin.fr">contact@petanque-plomelin.fr</a>
+    </p>
+    <p style="margin-top:1rem; font-size:0.78rem; opacity:0.6;">
+      &copy; 2026 Pétanque Plomelin — Tous droits réservés
+    </p>
+  </footer>
+
+  <script>
+    document.getElementById('burger').addEventListener('click', function() {
+      document.getElementById('nav-menu').classList.toggle('open');
+    });
+  </script>
+
+</body>
+</html>
