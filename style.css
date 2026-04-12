@@ -154,6 +154,38 @@ nav ul a.active {
   margin-right: auto;
 }
 
+.hero-cta {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 2rem;
+}
+
+.btn-hero {
+  background: var(--bleu-clair);
+  color: var(--blanc);
+  padding: 0.85rem 2.2rem;
+  font-size: 1rem;
+}
+
+.btn-hero:hover {
+  background: #3a82c4;
+}
+
+.btn-hero-outline {
+  background: transparent;
+  color: var(--blanc);
+  border: 2px solid var(--sable);
+  padding: 0.85rem 2.2rem;
+  font-size: 1rem;
+}
+
+.btn-hero-outline:hover {
+  background: rgba(255,255,255,0.1);
+  text-decoration: none;
+}
+
 .hero .badge {
   display: inline-block;
   background: rgba(255,255,255,0.1);
@@ -187,6 +219,46 @@ section {
   height: 3px;
   background: var(--bleu-clair);
   margin-bottom: 2rem;
+}
+
+/* ---- Valeurs ---- */
+.valeurs {
+  background: var(--blanc);
+  padding: 3rem 2rem;
+}
+
+.valeurs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.valeur-card {
+  border: 1px solid var(--sable);
+  border-radius: var(--radius);
+  padding: 2rem 1.5rem;
+  text-align: center;
+  transition: box-shadow 0.2s;
+}
+
+.valeur-card:hover {
+  box-shadow: 0 4px 20px rgba(26,58,92,0.1);
+}
+
+.valeur-icone {
+  color: var(--bleu-clair);
+  margin-bottom: 1rem;
+}
+
+.valeur-card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.6rem;
+  color: var(--bleu);
+}
+
+.valeur-card p {
+  font-size: 0.9rem;
+  color: var(--gris);
 }
 
 /* ---- À propos ---- */
@@ -462,25 +534,126 @@ section {
   display: block;
 }
 
+/* ---- Bureau ---- */
+.bureau {
+  background: var(--beige);
+}
+
+.bureau-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+.bureau-card {
+  background: var(--blanc);
+  border: 1px solid var(--sable);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.bureau-role {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--bleu-clair);
+  font-weight: 600;
+}
+
+.bureau-nom {
+  font-size: 1rem;
+  color: var(--bleu);
+  font-family: Georgia, serif;
+}
+
+.bureau-tel {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-size: 0.9rem;
+  color: var(--gris);
+}
+
+.bureau-tel:hover {
+  color: var(--bleu-clair);
+  text-decoration: none;
+}
+
 /* ---- Footer ---- */
 footer {
   background: var(--bleu);
   color: var(--sable);
-  padding: 2rem;
-  text-align: center;
-}
-
-footer p {
+  padding: 3rem 2rem 1.5rem;
   font-family: 'Helvetica Neue', Arial, sans-serif;
-  font-size: 0.85rem;
-  line-height: 1.8;
 }
 
-footer a {
+.footer-grid {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 3rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.footer-logo {
+  font-family: Georgia, serif;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: var(--blanc);
+  margin-bottom: 0.75rem;
+}
+
+.footer-logo span {
   color: var(--sable);
 }
 
+.footer-desc {
+  font-size: 0.85rem;
+  line-height: 1.7;
+  color: #c8bb96;
+}
+
+.footer-titre {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--blanc);
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+.footer-liens {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.footer-liens li,
+.footer-liens a {
+  font-size: 0.85rem;
+  color: #c8bb96;
+  text-decoration: none;
+}
+
+.footer-liens a:hover {
+  color: var(--blanc);
+}
+
+.footer-bas {
+  max-width: 1100px;
+  margin: 1.2rem auto 0;
+  font-size: 0.78rem;
+  color: #a89e82;
+  text-align: center;
+}
+
 /* ---- Blog page liste ---- */
+
 .page-hero {
   background: var(--bleu);
   color: var(--blanc);
@@ -596,6 +769,19 @@ footer a {
 
   .burger {
     display: flex;
+  }
+
+  .valeurs-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bureau-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
   }
 
   .apropos-grid,

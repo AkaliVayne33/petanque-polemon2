@@ -4,42 +4,98 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pétanque Plomelin — Club de pétanque de Plomelin, Bretagne</title>
-  <meta name="description" content="Club de pétanque de Plomelin, Finistère. Tournois, actualités et contact.">
+  <meta name="description" content="Club de pétanque de Plomelin, Finistère. Tournois, actualités, bureau et contact. Ouvert à tous niveaux depuis 1972.">
+  <meta name="theme-color" content="#1a3a5c">
+  <link rel="canonical" href="https://petanque-plomelin.fr/">
+  <meta property="og:title" content="Pétanque Plomelin — Club de pétanque de Plomelin">
+  <meta property="og:description" content="Club convivial et compétitif depuis 1972. Rejoignez-nous à Plomelin, Finistère.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
   <!-- ========== HEADER ========== -->
   <header>
-    <nav>
-      <a href="index.html" class="logo">Pétanque <span>Plomelin</span></a>
-      <button class="burger" id="burger" aria-label="Menu">
+    <nav aria-label="Navigation principale">
+      <a href="index.html" class="logo" aria-label="Pétanque Plomelin — accueil">Pétanque <span>Plomelin</span></a>
+      <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-menu">
         <span></span><span></span><span></span>
       </button>
-      <ul id="nav-menu">
-        <li><a href="index.html" class="active">Accueil</a></li>
+      <ul id="nav-menu" role="list">
+        <li><a href="index.html" class="active" aria-current="page">Accueil</a></li>
+        <li><a href="#apropos">Le club</a></li>
+        <li><a href="#tournois">Tournois</a></li>
         <li><a href="blog/index.html">Blog</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
   </header>
 
+  <main>
   <!-- ========== HERO ========== -->
-  <section class="hero">
+  <section class="hero" aria-label="Présentation du club">
     <h1>Le club de pétanque de Plomelin</h1>
     <p class="sous-titre">
-      Depuis 1972 sur les boulodromos du Finistère, on joue, on rigole,
-      et on partage le pastis en bonne compagnie.
+      Depuis 1972 sur les boulodromes du Finistère — compétition, convivialité
+      et bonne humeur pour tous les niveaux.
     </p>
     <span class="badge">Plomelin · Finistère · Bretagne</span>
+    <div class="hero-cta">
+      <a href="#tournois" class="btn btn-hero">Voir les tournois</a>
+      <a href="#contact" class="btn btn-hero-outline">Nous rejoindre</a>
+    </div>
+  </section>
+
+  <!-- ========== VALEURS ========== -->
+  <section class="valeurs" aria-label="Valeurs du club">
+    <div class="container">
+      <div class="valeurs-grid">
+
+        <div class="valeur-card">
+          <div class="valeur-icone">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <h3>Convivialité</h3>
+          <p>Un club ouvert à tous, débutants comme compétiteurs. L'ambiance chaleureuse est notre marque de fabrique depuis 1972.</p>
+        </div>
+
+        <div class="valeur-card">
+          <div class="valeur-icone">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="8" r="6"/>
+              <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>
+            </svg>
+          </div>
+          <h3>Compétition</h3>
+          <p>Tournois locaux, championnats départementaux, régionaux — nous participons à tous les niveaux tout au long de la saison.</p>
+        </div>
+
+        <div class="valeur-card">
+          <div class="valeur-icone">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </div>
+          <h3>Accessibilité</h3>
+          <p>Cotisation modérée, prêt de boules possible, séances libres le mercredi et samedi. Venez essayer sans engagement.</p>
+        </div>
+
+      </div>
+    </div>
   </section>
 
   <!-- ========== À PROPOS ========== -->
-  <section class="apropos" id="apropos">
+  <section class="apropos" id="apropos" aria-labelledby="titre-apropos">
     <div class="container">
       <div class="apropos-grid">
         <div class="apropos-texte">
-          <h2 class="section-titre">Le club</h2>
+          <h2 class="section-titre" id="titre-apropos">Le club</h2>
           <div class="section-trait"></div>
           <p>
             Fondé il y a plus de cinquante ans, le Pétanque Plomelin est un club
@@ -80,9 +136,9 @@
   </section>
 
   <!-- ========== TOURNOIS ========== -->
-  <section class="tournois" id="tournois">
+  <section class="tournois" id="tournois" aria-labelledby="titre-tournois">
     <div class="container">
-      <h2 class="section-titre">Prochains tournois</h2>
+      <h2 class="section-titre" id="titre-tournois">Prochains tournois</h2>
       <div class="section-trait"></div>
       <div class="tournoi-liste">
 
@@ -142,24 +198,24 @@
       <div class="blog-cards">
 
         <div class="blog-card">
-          <p class="date-article">8 avril 2026</p>
+          <p class="date-article"><time datetime="2026-04-08">8 avril 2026</time></p>
           <h3>Retour sur le concours de Pâques</h3>
           <p>Beau soleil, belle ambiance et bonne participation pour cette édition printanière. Résultats et photos.</p>
-          <a href="blog/concours-paques-2026.html" class="lien-lire">Lire la suite →</a>
+          <a href="blog/concours-paques-2026.html" class="lien-lire" aria-label="Lire : Retour sur le concours de Pâques">Lire la suite →</a>
         </div>
 
         <div class="blog-card">
-          <p class="date-article">22 mars 2026</p>
+          <p class="date-article"><time datetime="2026-03-22">22 mars 2026</time></p>
           <h3>Assemblée générale 2026</h3>
           <p>Compte-rendu de l'AG annuelle, élection du nouveau bureau et programme de la saison.</p>
-          <a href="blog/ag-2026.html" class="lien-lire">Lire la suite →</a>
+          <a href="blog/ag-2026.html" class="lien-lire" aria-label="Lire : Assemblée générale 2026">Lire la suite →</a>
         </div>
 
         <div class="blog-card">
-          <p class="date-article">14 février 2026</p>
+          <p class="date-article"><time datetime="2026-02-14">14 février 2026</time></p>
           <h3>Bienvenue aux nouveaux membres</h3>
           <p>Cette saison, plusieurs nouvelles têtes ont rejoint le club. On les présente !</p>
-          <a href="blog/nouveaux-membres-2026.html" class="lien-lire">Lire la suite →</a>
+          <a href="blog/nouveaux-membres-2026.html" class="lien-lire" aria-label="Lire : Bienvenue aux nouveaux membres">Lire la suite →</a>
         </div>
 
       </div>
@@ -189,21 +245,21 @@
         </div>
 
         <div class="contact-formulaire">
-          <form id="contact-form" action="mail.php" method="POST">
+          <form id="contact-form" action="mail.php" method="POST" aria-label="Formulaire de contact" novalidate>
             <div class="form-groupe">
               <label for="nom">Nom et Prénom</label>
-              <input type="text" id="nom" name="nom" required placeholder="Jean Dupont">
+              <input type="text" id="nom" name="nom" required placeholder="Jean Dupont" autocomplete="name">
             </div>
             <div class="form-groupe">
               <label for="email">Email</label>
-              <input type="email" id="email" name="email" required placeholder="jean@exemple.fr">
+              <input type="email" id="email" name="email" required placeholder="jean@exemple.fr" autocomplete="email">
             </div>
             <div class="form-groupe">
               <label for="message">Message</label>
               <textarea id="message" name="message" required placeholder="Votre message..."></textarea>
             </div>
             <button type="submit" class="btn">Envoyer</button>
-            <div class="form-message" id="form-retour"></div>
+            <div class="form-message" id="form-retour" aria-live="polite"></div>
           </form>
         </div>
 
@@ -211,22 +267,87 @@
     </div>
   </section>
 
+  <!-- ========== BUREAU ========== -->
+  <section class="bureau" id="bureau">
+    <div class="container">
+      <h2 class="section-titre">Le bureau</h2>
+      <div class="section-trait"></div>
+      <div class="bureau-grid">
+
+        <div class="bureau-card">
+          <span class="bureau-role">Président</span>
+          <strong class="bureau-nom">Gilles Poulellaouen</strong>
+          <a href="tel:0788381286" class="bureau-tel">07 88 38 12 86</a>
+        </div>
+
+        <div class="bureau-card">
+          <span class="bureau-role">Secrétaire</span>
+          <strong class="bureau-nom">Jean-Marc Laskawiec</strong>
+          <a href="tel:0684956151" class="bureau-tel">06 84 95 61 51</a>
+        </div>
+
+        <div class="bureau-card">
+          <span class="bureau-role">Trésorier</span>
+          <strong class="bureau-nom">Dominique Goalabre</strong>
+          <a href="tel:0607083012" class="bureau-tel">06 07 08 30 12</a>
+        </div>
+
+        <div class="bureau-card">
+          <span class="bureau-role">Administrateur</span>
+          <strong class="bureau-nom">Gilles Pellerin</strong>
+          <a href="tel:0652124458" class="bureau-tel">06 52 12 44 58</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  </main>
+
   <!-- ========== FOOTER ========== -->
-  <footer>
-    <p>
-      <strong style="color:#fff;">Pétanque Plomelin</strong><br>
-      Boulodrome municipal · 29700 Plomelin · Finistère<br>
-      <a href="mailto:contact@petanque-plomelin.fr">contact@petanque-plomelin.fr</a>
-    </p>
-    <p style="margin-top:1rem; font-size:0.78rem; opacity:0.6;">
+  <footer aria-label="Pied de page">
+    <div class="footer-grid">
+
+      <div class="footer-col">
+        <p class="footer-logo">Pétanque <span>Plomelin</span></p>
+        <p class="footer-desc">Depuis 1972, on cultive la tradition de la pétanque à Plomelin, dans une ambiance conviviale et ouverte à tous.</p>
+      </div>
+
+      <div class="footer-col">
+        <p class="footer-titre">Navigation</p>
+        <ul class="footer-liens">
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="#apropos">Le club</a></li>
+          <li><a href="#tournois">Tournois</a></li>
+          <li><a href="blog/index.html">Blog</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <p class="footer-titre">Contact</p>
+        <ul class="footer-liens">
+          <li>Boulodrome municipal</li>
+          <li>29700 Plomelin · Finistère</li>
+          <li><a href="mailto:contact@petanque-plomelin.fr">contact@petanque-plomelin.fr</a></li>
+          <li>Mer. &amp; Sam. après-midi</li>
+        </ul>
+      </div>
+
+    </div>
+    <div class="footer-bas">
       &copy; 2026 Pétanque Plomelin — Tous droits réservés
-    </p>
+    </div>
   </footer>
 
   <script>
     // Burger menu
-    document.getElementById('burger').addEventListener('click', function() {
-      document.getElementById('nav-menu').classList.toggle('open');
+    const burger = document.getElementById('burger');
+    const navMenu = document.getElementById('nav-menu');
+    burger.addEventListener('click', function() {
+      const open = navMenu.classList.toggle('open');
+      burger.setAttribute('aria-expanded', open);
+      burger.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
     });
 
     // Formulaire AJAX
