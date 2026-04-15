@@ -459,6 +459,57 @@ section {
   transform: scale(1.04);
 }
 
+/* ---- Avis ---- */
+.avis {
+  background: var(--bleu);
+  padding: 4rem 2rem;
+}
+
+.avis .section-titre {
+  color: var(--blanc);
+}
+
+.avis .section-trait {
+  background: var(--sable);
+}
+
+.avis-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.avis-card {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: var(--radius);
+  padding: 1.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.avis-etoiles {
+  color: #f5c842;
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+}
+
+.avis-card p {
+  color: rgba(255,255,255,0.88);
+  font-size: 0.95rem;
+  font-style: italic;
+  line-height: 1.7;
+  flex: 1;
+}
+
+.avis-auteur {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  font-size: 0.82rem;
+  color: var(--sable);
+  font-style: normal;
+}
+
 /* ---- Partenaires ---- */
 .partenaires {
   background: var(--beige);
@@ -478,7 +529,7 @@ section {
 
 .partenaires-grid {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(7, 1fr);
   gap: 1.5rem;
   align-items: center;
 }
@@ -844,6 +895,10 @@ footer {
 
   .galerie-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .avis-grid {
+    grid-template-columns: 1fr;
   }
 
   .partenaires-grid {
