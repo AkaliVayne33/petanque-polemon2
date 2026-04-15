@@ -1,113 +1,48 @@
-# CLAUDE.md — Pétanque Plomelin
+1. Think Before Coding
+State assumptions explicitly — If uncertain, ask rather than guess
+Present multiple interpretations — Don't pick silently when ambiguity exists
+Push back when warranted — If a simpler approach exists, say so
+Stop when confused — Name what's unclear and ask for clarification
 
-## Objectif
-Site vitrine simple, rapide et maintenable pour un club de pétanque.
-Stack volontairement minimaliste : HTML, CSS, JS vanilla, PHP (mail).
+2. Simplicity First
+inimum code that solves the problem. Nothing speculative.
 
----
+Combat the tendency toward overengineering:
 
-## 1. Think Before Coding
+No features beyond what was asked
+No abstractions for single-use code
+No "flexibility" or "configurability" that wasn't requested
+No error handling for impossible scenarios
+If 200 lines could be 50, rewrite it
+The test: Would a senior engineer say this is overcomplicated? If yes, simplify.
 
-- Ne fais PAS d’hypothèses sur des features non demandées
-- Si une demande est ambiguë → pose une question avant de coder
-- Si plusieurs options existent → propose les options brièvement
-- Si une solution est inutilement complexe → propose plus simple
+3. Surgical Changes
+Touch only what you must. Clean up only your own mess.
 
----
+When editing existing code:
 
-## 2. Simplicity First
+Don't "improve" adjacent code, comments, or formatting
+Don't refactor things that aren't broken
+Match existing style, even if you'd do it differently
+If you notice unrelated dead code, mention it — don't delete it
+When your changes create orphans:
 
-- Code le PLUS SIMPLE possible
-- Pas de framework
-- Pas d’abstraction inutile
-- Pas de config ou options non demandées
-- Pas de JS si HTML/CSS suffit
-- Si une feature peut être faite en 20 lignes → ne pas en faire 100
+Remove imports/variables/functions that YOUR changes made unused
+Don't remove pre-existing dead code unless asked
+The test: Every changed line should trace directly to the user's request.
 
-Test mental :
-→ “Est-ce qu’un dev senior dirait que c’est trop compliqué ?”
-Si oui → simplifier
+4. Goal-Driven Execution
+Define success criteria. Loop until verified.
 
----
+Transform imperative tasks into verifiable goals:
 
-## 3. Surgical Changes
+Instead of...	Transform to...
+"Add validation"	"Write tests for invalid inputs, then make them pass"
+"Fix the bug"	"Write a test that reproduces it, then make it pass"
+"Refactor X"	"Ensure tests pass before and after"
+For multi-step tasks, state a brief plan:
 
-Quand tu modifies du code existant :
-
-- Ne touche QUE ce qui est demandé
-- Ne refactor PAS le reste
-- Ne change PAS le style existant
-- Ne supprime PAS du code existant sauf si lié à ta modif
-- Si tu vois du code mort → le SIGNALER seulement
-
----
-
-## 4. Goal-Driven Execution
-
-Toujours définir un résultat vérifiable :
-
-Exemples :
-
-- “Le formulaire envoie un email et affiche un message de succès”
-- “Le menu burger s’ouvre et se ferme au clic”
-- “Le site reste sur la page et n’ouvre plus de PDF”
-
-Si possible :
-1. Implémenter
-2. Vérifier comportement attendu
-3. Corriger si besoin
-
----
-
-## Règles spécifiques projet
-
-### Frontend
-
-- HTML sémantique
-- CSS simple (pas de Tailwind, pas de framework)
-- Responsive mobile obligatoire
-- Pas de JS complexe inutile
-
-### UX
-
-- Pas de redirection vers PDF → contenu affiché dans le site
-- Navigation simple
-- Temps de chargement rapide
-- Boutons clairs (contact, email, etc.)
-
-### Contact
-
-- Formulaire → PHP mail existant
-- UX simple :
-  - loading
-  - succès
-  - erreur
-
----
-
-## Interdictions
-
-- ❌ Ajouter des librairies
-- ❌ Créer des composants complexes
-- ❌ Refactor global du site
-- ❌ Ajouter des features non demandées
-- ❌ Complexifier le CSS ou JS
-
----
-
-## Priorités
-
-1. Simplicité
-2. Lisibilité
-3. Performance
-4. UX claire
-
----
-
-## Philosophie
-
-Ce projet n’est PAS une app.
-C’est un site vitrine local.
-
-→ Chaque ligne de code doit être justifiée.
-→ Si ça peut être supprimé, c’est mieux.
+1. [Step] → verify: [check]
+2. [Step] → verify: [check]
+3. [Step] → verify: [check]
+Strong success criteria let the LLM loop independently. Weak criteria ("make it work") require constant clarification.
