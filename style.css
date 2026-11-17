@@ -158,6 +158,7 @@ nav ul a.active {
 }
 
 /* ---- Hero ---- */
+/* Boutons du haut de page : « .btn.btn-hero » pour passer avant la règle générale .btn (définie plus bas) */
 .hero {
   background: var(--voile-hero),
               url('img/hero.jpg') center/cover no-repeat;
@@ -196,18 +197,18 @@ nav ul a.active {
   margin-top: 2rem;
 }
 
-.btn-hero {
+.btn.btn-hero {
   background: var(--bleu-clair);
   color: var(--blanc);
   padding: 0.85rem 2.2rem;
   font-size: 1rem;
 }
 
-.btn-hero:hover {
+.btn.btn-hero:hover {
   background: #25588a;
 }
 
-.btn-hero-outline {
+.btn.btn-hero-outline {
   background: transparent;
   color: var(--blanc);
   border: 2px solid var(--sable);
@@ -215,7 +216,7 @@ nav ul a.active {
   font-size: 1rem;
 }
 
-.btn-hero-outline:hover {
+.btn.btn-hero-outline:hover {
   background: rgba(255,255,255,0.1);
   text-decoration: none;
 }
@@ -720,7 +721,9 @@ body > footer :focus-visible {
   padding: 0;
 }
 
-.form-groupe [aria-invalid="true"] {
+/* (0,3,0) : reste rouge même quand le champ a le focus (le script y place le curseur) */
+.form-groupe [aria-invalid="true"],
+.form-groupe [aria-invalid="true"]:focus {
   border-color: #c62828;
 }
 
