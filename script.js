@@ -31,7 +31,8 @@
 // ---- Formulaire de contact (page d'accueil seulement) ----
 (function () {
   var form = document.getElementById('contact-form');
-  if (!form) return;
+  // Navigateur trop ancien (pas de fetch) : le formulaire part normalement vers mail.php, sans script
+  if (!form || !window.fetch || !window.Promise) return;
   // Le script vérifie lui-même (messages clairs) ; sans JavaScript, c'est le navigateur qui vérifie
   form.noValidate = true;
   var retour = document.getElementById('form-retour');
@@ -90,6 +91,10 @@
 
     btn.disabled = true;
     btn.textContent = 'Envoi...';
+    function reactiver() {
+      btn.disabled = false;
+      btn.textContent = 'Envoyer';
+    }
 
     // Accept: JSON -> mail.php répond en JSON (sans JavaScript, il renvoie une page lisible)
     fetch('mail.php', { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
@@ -111,9 +116,7 @@
         // Pas de réponse lisible (réseau coupé, serveur indisponible)
         afficher('erreur', 'Oups, le message n\'est pas parti. Réessayez ou écrivez-nous à ' + CONTACT + '.');
       })
-      .finally(function () {
-        btn.disabled = false;
-        btn.textContent = 'Envoyer';
-      });
+      // (pas de .finally : absent des navigateurs de 2017, le bouton resterait bloqué)
+      .then(reactiver, reactiver);
   });
 })();
