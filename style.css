@@ -1119,3 +1119,4 @@ body > footer a {
 @media (max-width: 1024px) {
   .no-flexgap nav ul li + li { margin-left: 0; }
 }
+.no-flexgap .logo span { margin-left: 0.6rem; }

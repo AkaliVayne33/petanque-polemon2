@@ -17,7 +17,7 @@
     setMenu(!navMenu.classList.contains('open'));
   });
   // Le menu se referme quand on choisit une rubrique, ou avec Échap
-  navMenu.querySelectorAll('a').forEach(function (a) {
+  Array.prototype.forEach.call(navMenu.querySelectorAll('a'), function (a) { // (NodeList.forEach absent des navigateurs de 2017)
     a.addEventListener('click', function () { setMenu(false); });
   });
   document.addEventListener('keydown', function (e) {
@@ -54,11 +54,14 @@
     }
   }
 
+  var focusChamp = false;
+
   /** Message affiché, puis curseur placé sur le champ en cause (après le message, pour qu'il soit lu). */
   function erreurSur(champ, texte) {
     afficher('erreur', texte);
     signaler(champ, true);
-    setTimeout(function () { champ.focus(); }, 100);
+    focusChamp = true; // le bouton ne reprend pas le focus : il va au champ
+    setTimeout(function () { champ.focus(); focusChamp = false; }, 100);
   }
 
   function afficher(type, texte) {
@@ -96,7 +99,7 @@
       btn.textContent = 'Envoyer';
       // le bouton désactivé a perdu le focus : on le lui rend si rien d'autre ne l'a pris
       // (sinon le clavier et le lecteur d'écran repartent du haut de la page)
-      if (!document.activeElement || document.activeElement === document.body) btn.focus();
+      if (!focusChamp && (!document.activeElement || document.activeElement === document.body)) btn.focus({ preventScroll: true });
     }
 
     // Accept: JSON -> mail.php répond en JSON (sans JavaScript, il renvoie une page lisible)
