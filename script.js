@@ -94,6 +94,9 @@
     function reactiver() {
       btn.disabled = false;
       btn.textContent = 'Envoyer';
+      // le bouton désactivé a perdu le focus : on le lui rend si rien d'autre ne l'a pris
+      // (sinon le clavier et le lecteur d'écran repartent du haut de la page)
+      if (!document.activeElement || document.activeElement === document.body) btn.focus();
     }
 
     // Accept: JSON -> mail.php répond en JSON (sans JavaScript, il renvoie une page lisible)

@@ -7,11 +7,11 @@
   <script>(function (h) {
     h.classList.remove('no-js');
     var f = document.createElement('div');
-    f.style.cssText = 'display:flex;flex-direction:column;row-gap:1px;position:absolute';
+    f.style.cssText = 'display:flex;flex-direction:column;row-gap:10px;position:absolute';
     f.appendChild(document.createElement('div'));
     f.appendChild(document.createElement('div'));
     h.appendChild(f);
-    if (f.scrollHeight !== 1) h.classList.add('no-flexgap');
+    if (f.scrollHeight < 5) h.classList.add('no-flexgap'); // ~10 px si « gap » marche (quel que soit le zoom), 0 sinon
     h.removeChild(f);
   })(document.documentElement)</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
