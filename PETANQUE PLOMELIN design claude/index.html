@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pétanque Plomelin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rouge: oklch(32% 0.13 22);
+    --rouge-vif: oklch(42% 0.18 22);
+    --or: oklch(72% 0.14 62);
+    --or-clair: oklch(88% 0.09 62);
+    --creme: oklch(97% 0.015 80);
+    --creme-fonce: oklch(93% 0.02 75);
+    --text: oklch(20% 0.02 40);
+    --text-doux: oklch(48% 0.02 40);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--creme);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ─── TEXTURE OVERLAY ─── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 1000;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 60px;
+    height: 72px;
+    background: var(--creme);
+    border-bottom: 1px solid oklch(87% 0.025 75);
+    transition: box-shadow 0.3s;
+  }
+  nav.scrolled { box-shadow: 0 4px 32px oklch(20% 0.05 40 / 0.08); }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--rouge);
+    letter-spacing: 0.01em;
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--or); }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    font-size: 0.8rem; font-weight: 500; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--text-doux);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--rouge); }
+  .nav-cta {
+    background: var(--rouge); color: var(--creme);
+    padding: 10px 22px; border-radius: 2px;
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; text-decoration: none;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--rouge-vif); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh; display: flex; flex-direction: column;
+    justify-content: flex-end; padding: 0 60px 72px;
+    position: relative; overflow: hidden;
+    background: var(--rouge);
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background-image: url('https://petanque-plomelin.fr/wp-content/uploads/2025/06/AdobeStock_206237616_5f983aca-46d5-45cf-8228-64bfe0564113-scaled.jpg');
+    background-size: cover; background-position: center 40%;
+    opacity: 0.18;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--or); color: var(--rouge);
+    padding: 8px 18px; border-radius: 2px;
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em;
+    text-transform: uppercase; margin-bottom: 28px;
+    width: fit-content;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero-badge::before { content: '●'; font-size: 0.5rem; animation: pulse 1.5s ease-in-out infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 8vw, 7.5rem);
+    font-weight: 900; line-height: 0.92;
+    color: var(--creme); letter-spacing: -0.02em;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+  .hero-title em { font-style: italic; color: var(--or); }
+  .hero-rule { width: 80px; height: 3px; background: var(--or); margin: 32px 0; animation: fadeUp 0.8s 0.2s ease both; }
+  .hero-sub {
+    font-size: 1.05rem; color: oklch(90% 0.015 80);
+    max-width: 480px; line-height: 1.7;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+  .hero-actions { display: flex; gap: 16px; margin-top: 40px; animation: fadeUp 0.8s 0.4s ease both; }
+  .btn-primary {
+    background: var(--or); color: var(--rouge);
+    padding: 14px 32px; border-radius: 2px;
+    font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; text-decoration: none;
+    transition: all 0.2s;
+  }
+  .btn-primary:hover { background: var(--or-clair); }
+  .btn-outline {
+    border: 2px solid oklch(80% 0.02 80 / 0.5); color: var(--creme);
+    padding: 14px 32px; border-radius: 2px;
+    font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; text-decoration: none;
+    transition: all 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--or); color: var(--or); }
+  .hero-scroll {
+    position: absolute; bottom: 40px; right: 60px;
+    writing-mode: vertical-rl; font-size: 0.68rem;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: oklch(70% 0.02 80); display: flex; align-items: center; gap: 12px;
+  }
+  .hero-scroll::after { content: ''; width: 1px; height: 40px; background: var(--or); opacity: 0.6; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+
+  /* ─── RÉGIONAL BANNER ─── */
+  .event-banner {
+    background: var(--or); padding: 20px 60px;
+    display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  }
+  .event-banner-label {
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--rouge); opacity: 0.7;
+  }
+  .event-banner-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; font-weight: 700; color: var(--rouge);
+  }
+  .event-banner-date {
+    font-size: 0.85rem; font-weight: 600; color: var(--rouge);
+    opacity: 0.8; white-space: nowrap;
+  }
+  .event-banner a {
+    background: var(--rouge); color: var(--or);
+    padding: 10px 22px; border-radius: 2px;
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; text-decoration: none;
+    white-space: nowrap; transition: opacity 0.2s;
+  }
+  .event-banner a:hover { opacity: 0.85; }
+
+  /* ─── SECTIONS ─── */
+  section { padding: 100px 60px; }
+  .section-label {
+    font-size: 0.68rem; font-weight: 700; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--or);
+    margin-bottom: 16px;
+  }
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 900; line-height: 1.08; color: var(--rouge);
+    margin-bottom: 32px;
+  }
+  h2 em { font-style: italic; }
+
+  /* ─── ABOUT ─── */
+  .about { background: var(--creme-fonce); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+    align-items: center; margin-top: 16px;
+  }
+  .about-text p { font-size: 1.05rem; line-height: 1.85; color: var(--text-doux); margin-bottom: 20px; }
+  .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin-top: 40px; }
+  .stat {
+    background: var(--rouge); padding: 28px 24px;
+    text-align: center;
+  }
+  .stat:nth-child(even) { background: oklch(26% 0.11 22); }
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem; font-weight: 900; color: var(--or);
+  }
+  .stat-label { font-size: 0.75rem; color: oklch(80% 0.02 80); letter-spacing: 0.06em; margin-top: 4px; }
+  .about-img-wrap { position: relative; }
+  .about-img {
+    width: 100%; aspect-ratio: 4/5; object-fit: cover;
+    display: block;
+  }
+  .about-img-placeholder {
+    width: 100%; aspect-ratio: 4/5;
+    background: var(--rouge);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .about-img-placeholder svg { width: 80px; opacity: 0.2; }
+  .about-img-deco {
+    position: absolute; top: -20px; right: -20px;
+    width: 120px; height: 120px;
+    border: 3px solid var(--or); z-index: -1;
+  }
+  .valeurs { display: flex; flex-direction: column; gap: 20px; margin-top: 40px; }
+  .valeur { display: flex; gap: 20px; align-items: flex-start; }
+  .valeur-icon {
+    width: 44px; height: 44px; background: var(--or);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; font-size: 1.1rem;
+  }
+  .valeur h4 { font-weight: 700; font-size: 0.95rem; margin-bottom: 4px; }
+  .valeur p { font-size: 0.88rem; color: var(--text-doux); line-height: 1.6; }
+
+  /* ─── MATCHS ─── */
+  .matchs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 2px; margin-top: 48px; }
+  .match-card {
+    background: var(--rouge); padding: 36px 32px;
+    transition: background 0.2s;
+  }
+  .match-card:nth-child(even) { background: oklch(26% 0.11 22); }
+  .match-card:hover { background: var(--rouge-vif); }
+  .match-date { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; color: var(--or); text-transform: uppercase; margin-bottom: 16px; }
+  .match-title { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--creme); margin-bottom: 8px; }
+  .match-info { font-size: 0.85rem; color: oklch(75% 0.02 80); }
+  .match-vs { display: flex; align-items: center; gap: 12px; margin-top: 20px; }
+  .match-team {
+    background: oklch(20% 0.1 22 / 0.5);
+    padding: 6px 12px; font-size: 0.8rem;
+    color: var(--creme); font-weight: 600; border-radius: 2px;
+  }
+  .match-vs-sep { color: var(--or); font-weight: 700; font-size: 0.8rem; }
+
+  /* ─── GALERIE ─── */
+  .galerie { background: var(--text); }
+  .galerie .section-label { color: var(--or); }
+  .galerie h2 { color: var(--creme); }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: 260px 260px;
+    gap: 3px; margin-top: 48px;
+  }
+  .gallery-item {
+    overflow: hidden; position: relative; cursor: pointer; background: oklch(30% 0.01 40);
+  }
+  .gallery-item:first-child { grid-row: span 2; }
+  .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; display: block; }
+  .gallery-item:hover img { transform: scale(1.05); }
+  .gallery-item-overlay {
+    position: absolute; inset: 0;
+    background: var(--rouge); opacity: 0;
+    transition: opacity 0.3s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .gallery-item:hover .gallery-item-overlay { opacity: 0.4; }
+
+  /* ─── BLOG ─── */
+  .blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 48px; }
+  .blog-card {
+    background: var(--creme-fonce);
+    transition: background 0.2s;
+    cursor: pointer;
+  }
+  .blog-card:hover { background: oklch(89% 0.025 70); }
+  .blog-card-img {
+    width: 100%; height: 200px; object-fit: cover; display: block;
+    background: oklch(90% 0.02 60);
+  }
+  .blog-card-body { padding: 28px 24px 32px; }
+  .blog-date { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--or); margin-bottom: 12px; }
+  .blog-card h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; line-height: 1.3; color: var(--rouge); margin-bottom: 12px; }
+  .blog-card p { font-size: 0.85rem; color: var(--text-doux); line-height: 1.7; }
+  .blog-card-link { display: inline-block; margin-top: 20px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--rouge); text-decoration: none; border-bottom: 2px solid var(--or); padding-bottom: 2px; }
+
+  /* ─── TESTIMONIALS ─── */
+  .temoignages { background: var(--rouge); }
+  .temoignages .section-label { color: var(--or-clair); }
+  .temoignages h2 { color: var(--creme); }
+  .temoignages-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin-top: 48px; }
+  .temoignage {
+    background: oklch(26% 0.11 22);
+    padding: 40px 36px;
+  }
+  .temoignage blockquote { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-style: italic; color: oklch(92% 0.015 80); line-height: 1.7; margin-bottom: 24px; }
+  .temoignage blockquote::before { content: '\201C'; font-size: 3rem; color: var(--or); line-height: 0; vertical-align: -0.5em; margin-right: 4px; }
+  .temoignage-author { display: flex; align-items: center; gap: 16px; }
+  .temoignage-author img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid var(--or); }
+  .temoignage-author-name { font-weight: 700; color: var(--creme); font-size: 0.9rem; }
+  .temoignage-author-age { font-size: 0.78rem; color: var(--or); }
+
+  /* ─── CONTACT ─── */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; margin-top: 48px; align-items: start; }
+  .contact-info h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--rouge); margin-bottom: 24px; }
+  .contact-person { display: flex; align-items: flex-start; gap: 16px; padding: 20px 0; border-bottom: 1px solid oklch(87% 0.025 75); }
+  .contact-person:last-child { border-bottom: none; }
+  .contact-person-dot { width: 8px; height: 8px; background: var(--or); border-radius: 50%; margin-top: 6px; flex-shrink: 0; }
+  .contact-person-name { font-weight: 700; font-size: 0.95rem; color: var(--text); }
+  .contact-person-role { font-size: 0.78rem; color: var(--text-doux); margin-bottom: 4px; }
+  .contact-person-tel { font-size: 0.88rem; color: var(--rouge); font-weight: 600; text-decoration: none; }
+  .contact-form { display: flex; flex-direction: column; gap: 16px; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-group label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-doux); }
+  .form-group input, .form-group textarea {
+    background: var(--creme-fonce); border: 1px solid oklch(87% 0.025 75);
+    border-radius: 2px; padding: 14px 16px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.9rem; color: var(--text);
+    transition: border-color 0.2s; outline: none; resize: none;
+  }
+  .form-group input:focus, .form-group textarea:focus { border-color: var(--or); }
+  .form-group textarea { height: 120px; }
+  .btn-submit {
+    background: var(--rouge); color: var(--creme);
+    padding: 16px 36px; border: none; border-radius: 2px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; cursor: pointer;
+    transition: background 0.2s; width: fit-content;
+  }
+  .btn-submit:hover { background: var(--rouge-vif); }
+
+  /* ─── PARTENAIRES ─── */
+  .partenaires { background: var(--creme-fonce); padding: 60px; }
+  .partenaires h3 {
+    font-size: 0.68rem; font-weight: 700; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--text-doux); text-align: center; margin-bottom: 32px;
+  }
+  .partenaires-scroll {
+    display: flex; gap: 40px; overflow-x: auto;
+    padding-bottom: 8px; scrollbar-width: none;
+    align-items: center;
+  }
+  .partenaires-scroll::-webkit-scrollbar { display: none; }
+  .partenaire-logo {
+    height: 48px; width: auto; object-fit: contain;
+    opacity: 0.6; transition: opacity 0.2s; flex-shrink: 0; filter: grayscale(0.3);
+  }
+  .partenaire-logo:hover { opacity: 1; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--rouge); color: oklch(80% 0.02 80);
+    padding: 60px 60px 40px;
+    display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 60px;
+  }
+  .footer-brand h3 {
+    font-family: 'Playfair Display', serif; font-size: 1.5rem;
+    color: var(--creme); margin-bottom: 12px;
+  }
+  .footer-brand h3 span { color: var(--or); }
+  .footer-brand p { font-size: 0.85rem; line-height: 1.7; max-width: 280px; }
+  .footer-links h4 { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--or); margin-bottom: 20px; }
+  .footer-links ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-links a { font-size: 0.88rem; color: oklch(80% 0.02 80); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--or); }
+  .footer-bottom {
+    background: oklch(26% 0.11 22); padding: 20px 60px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.78rem; color: oklch(60% 0.02 80);
+  }
+
+  /* ─── TWEAKS PANEL ─── */
+  #tweaks-panel {
+    position: fixed; bottom: 24px; right: 24px; z-index: 9999;
+    background: var(--creme); border: 1px solid oklch(85% 0.03 75);
+    border-radius: 4px; padding: 20px; width: 240px;
+    box-shadow: 0 8px 40px oklch(20% 0.05 40 / 0.15);
+    display: none;
+  }
+  #tweaks-panel.open { display: block; }
+  #tweaks-panel h4 { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-doux); margin-bottom: 16px; }
+  .tweak-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .tweak-row label { font-size: 0.82rem; font-weight: 500; }
+  .tweak-row select, .tweak-row input[type=color] {
+    border: 1px solid oklch(85% 0.025 75); border-radius: 2px;
+    font-size: 0.8rem; padding: 4px 8px; cursor: pointer;
+  }
+
+  /* responsive */
+  @media (max-width: 900px) {
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    section { padding: 72px 24px; }
+    .hero { padding: 0 24px 60px; }
+    .about-grid, .contact-grid, .temoignages-grid { grid-template-columns: 1fr; gap: 40px; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .gallery-item:first-child { grid-row: span 1; }
+    .blog-grid { grid-template-columns: 1fr; }
+    footer { grid-template-columns: 1fr; gap: 32px; }
+    .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+    .event-banner { flex-direction: column; align-items: flex-start; padding: 20px 24px; }
+    .partenaires { padding: 40px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <a class="nav-logo" href="#"><span>●</span> Pétanque Plomelin</a>
+  <ul class="nav-links">
+    <li><a href="#propos">À propos</a></li>
+    <li><a href="#matchs">Matchs</a></li>
+    <li><a href="#galerie">Galerie</a></li>
+    <li><a href="#blog">Actualités</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="nav-cta" href="#contact">Rejoindre le club</a>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="accueil">
+  <div class="hero-bg"></div>
+  <div class="hero-badge">Plomelin, Finistère · Depuis 2015</div>
+  <h1 class="hero-title">Pétanque<br><em>Plomelin</em></h1>
+  <div class="hero-rule"></div>
+  <p class="hero-sub">Partage, compétition et convivialité sous le signe du cochonnet. Un club pour tous les âges, toutes les saisons.</p>
+  <div class="hero-actions">
+    <a href="#matchs" class="btn-primary">Prochains matchs</a>
+    <a href="#propos" class="btn-outline">Découvrir le club</a>
+  </div>
+  <div class="hero-scroll">Défiler</div>
+</header>
+
+<!-- RÉGIONAL 2026 BANNER -->
+<div class="event-banner">
+  <div>
+    <div class="event-banner-label">Événement majeur</div>
+    <div class="event-banner-title">Régional 2026 — Plomelin</div>
+  </div>
+  <div class="event-banner-date">18 – 19 juillet 2026</div>
+  <a href="#matchs">En savoir plus →</a>
+</div>
+
+<!-- À PROPOS -->
+<section class="about" id="propos">
+  <div class="section-label">Qui sommes-nous ?</div>
+  <div class="about-grid">
+    <div class="about-text">
+      <h2>Une passion,<br><em>une famille</em></h2>
+      <p>Fondé en 2015, le club Pétanque Plomelin réunit des passionnés de tous horizons autour d'un jeu universel. Que vous soyez débutant ou compétiteur chevronné, notre association vous accueille dans une ambiance chaleureuse et conviviale.</p>
+      <p>Nous participons aux championnats départementaux et régionaux, tout en organisant des concours locaux ouverts à tous. Le plaisir du jeu reste notre première valeur.</p>
+      <div class="valeurs">
+        <div class="valeur">
+          <div class="valeur-icon">🤝</div>
+          <div>
+            <h4>Esprit d'équipe</h4>
+            <p>La solidarité entre membres est au cœur de notre pratique quotidienne.</p>
+          </div>
+        </div>
+        <div class="valeur">
+          <div class="valeur-icon">🎯</div>
+          <div>
+            <h4>Encadrement sérieux</h4>
+            <p>Entraînements réguliers avec des joueurs expérimentés pour progresser à votre rythme.</p>
+          </div>
+        </div>
+        <div class="valeur">
+          <div class="valeur-icon">🌿</div>
+          <div>
+            <h4>Accessibilité</h4>
+            <p>Cotisation modérée, prêt de boules possible, tarifs préférentiels familles.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="about-img-wrap">
+      <img class="about-img" src="https://petanque-plomelin.fr/wp-content/uploads/2025/06/iStock-1200288755.jpg" alt="Membres du club en action" onerror="this.style.display='none'">
+      <div class="about-stats">
+        <div class="stat"><div class="stat-number">2015</div><div class="stat-label">Fondation</div></div>
+        <div class="stat"><div class="stat-number">33+</div><div class="stat-label">Partenaires</div></div>
+        <div class="stat"><div class="stat-number">2</div><div class="stat-label">Concours / an</div></div>
+        <div class="stat"><div class="stat-number">🏆</div><div class="stat-label">Régional 2026</div></div>
+      </div>
+      <div class="about-img-deco"></div>
+    </div>
+  </div>
+</section>
+
+<!-- MATCHS -->
+<section id="matchs" style="background: var(--creme); padding-top: 80px; padding-bottom: 80px;">
+  <div class="section-label">Agenda compétition</div>
+  <h2>Nos prochains<br><em>matchs</em></h2>
+  <div class="matchs-grid">
+    <div class="match-card">
+      <div class="match-date">18 – 19 juillet 2026</div>
+      <div class="match-title">Régional 2026</div>
+      <div class="match-info">Plomelin · Événement officiel FFPJP</div>
+      <div class="match-vs">
+        <span class="match-team">Plomelin</span>
+        <span class="match-vs-sep">VS</span>
+        <span class="match-team">Région Bretagne</span>
+      </div>
+    </div>
+    <div class="match-card">
+      <div class="match-date">Printemps 2026</div>
+      <div class="match-title">Championnat Vétérans</div>
+      <div class="match-info">Compétition départementale</div>
+      <div class="match-vs">
+        <span class="match-team">Pétanque Plomelin</span>
+        <span class="match-vs-sep">VS</span>
+        <span class="match-team">À confirmer</span>
+      </div>
+    </div>
+    <div class="match-card">
+      <div class="match-date">2026 – Bientôt</div>
+      <div class="match-title">Concours Amical</div>
+      <div class="match-info">Ouvert à tous les niveaux</div>
+      <div class="match-vs">
+        <span class="match-team">Inscription libre</span>
+      </div>
+    </div>
+  </div>
+  <div style="margin-top: 24px; display: flex; gap: 16px; flex-wrap: wrap;">
+    <a href="https://petanque-plomelin.fr/wp-content/uploads/2025/08/Resultats-_Concours-A.pdf" target="_blank" class="btn-primary">Résultats Concours A</a>
+    <a href="https://petanque-plomelin.fr/wp-content/uploads/2025/08/Resultats-_Concours-B.pdf" target="_blank" style="border: 2px solid var(--rouge); color: var(--rouge); padding: 14px 32px; border-radius: 2px; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; transition: all 0.2s;" onmouseover="this.style.background='var(--rouge)';this.style.color='var(--creme)'" onmouseout="this.style.background='transparent';this.style.color='var(--rouge)'">Résultats Concours B</a>
+  </div>
+</section>
+
+<!-- GALERIE -->
+<section class="galerie" id="galerie">
+  <div class="section-label">Nos événements</div>
+  <h2>Galerie<br><em>photos</em></h2>
+  <div class="gallery-grid">
+    <div class="gallery-item">
+      <img src="https://petanque-plomelin.fr/wp-content/uploads/2025/06/AdobeStock_206237616_5f983aca-46d5-45cf-8228-64bfe0564113-scaled.jpg" alt="Pétanque en plein air">
+      <div class="gallery-item-overlay"></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://petanque-plomelin.fr/wp-content/uploads/2025/06/iStock-1200288755.jpg" alt="Joueurs de pétanque">
+      <div class="gallery-item-overlay"></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://petanque-plomelin.fr/wp-content/uploads/2025/06/a-metz-le-sablon-est-l-un-des-deux-gros-clubs-de-petanque-de-la-ville-le-terrain-est-anime-tous-les-jours-photo-karim-siari-1749144644.jpg" alt="Terrain de pétanque">
+      <div class="gallery-item-overlay"></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://petanque-plomelin.fr/wp-content/uploads/2025/06/Petanque.jpg.webp" alt="Partie de pétanque">
+      <div class="gallery-item-overlay"></div>
+    </div>
+    <div class="gallery-item" style="background: var(--rouge); display:flex; align-items:center; justify-content:center;">
+      <img src="https://petanque-plomelin.fr/wp-content/uploads/2026/03/Affiche-2026.jpg" alt="Affiche Régional 2026" style="max-height:100%; width:auto; max-width:100%;">
+      <div class="gallery-item-overlay"></div>
+    </div>
+  </div>
+</section>
+
+<!-- TÉMOIGNAGES -->
+<section class="temoignages" id="temoignages">
+  <div class="section-label">Avis membres</div>
+  <h2>Ce qu'ils<br><em>disent de nous</em></h2>
+  <div class="temoignages-grid">
+    <div class="temoignage">
+      <blockquote>J'ai rejoint le club l'an dernier et j'y ai trouvé bien plus qu'un jeu : une vraie famille de passionnés. Grâce aux entraînements, j'ai même intégré l'équipe départementale !</blockquote>
+      <div class="temoignage-author">
+        <img src="https://petanque-plomelin.fr/wp-content/uploads/2025/06/people-5-1.jpg" alt="Sébastien R." onerror="this.style.display='none'">
+        <div>
+          <div class="temoignage-author-name">Sébastien R.</div>
+          <div class="temoignage-author-age">Membre depuis 2 ans · 34 ans</div>
+        </div>
+      </div>
+    </div>
+    <div class="temoignage">
+      <blockquote>L'ambiance est incroyable, tant pour les compétitions que pour les parties entre amis. Mes enfants adorent aussi et profitent du prêt de boules. À recommander sans hésiter !</blockquote>
+      <div class="temoignage-author">
+        <img src="https://petanque-plomelin.fr/wp-content/uploads/2025/06/people-1-1.jpg" alt="David R." onerror="this.style.display='none'">
+        <div>
+          <div class="temoignage-author-name">David R.</div>
+          <div class="temoignage-author-age">Membre actif · 52 ans</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section id="blog" style="background: var(--creme);">
+  <div class="section-label">Actualités</div>
+  <h2>Notre<br><em>blog</em></h2>
+  <div class="blog-grid">
+    <div class="blog-card">
+      <img class="blog-card-img" src="https://petanque-plomelin.fr/wp-content/uploads/2026/03/20240215_112529-scaled.jpg" alt="Régional 2026" onerror="this.style.background='var(--creme-fonce)'">
+      <div class="blog-card-body">
+        <div class="blog-date">12 mars 2026</div>
+        <h3>Régional 2026 — Plomelin accueille le Régional</h3>
+        <p>Notre boulodrome accueillera les 18 et 19 juillet prochains le Régional 2026. Un grand moment pour le club !</p>
+        <a href="https://petanque-plomelin.fr/regional-2026/" target="_blank" class="blog-card-link">Lire l'article</a>
+      </div>
+    </div>
+    <div class="blog-card">
+      <img class="blog-card-img" src="https://petanque-plomelin.fr/wp-content/uploads/2026/03/20240215_112529-scaled.jpg" alt="Boulodrome" onerror="this.style.background='var(--creme-fonce)'">
+      <div class="blog-card-body">
+        <div class="blog-date">10 novembre 2025</div>
+        <h3>Installation des terrains dans le boulodrome</h3>
+        <p>Les nouveaux terrains sont prêts. Découvrez les photos de l'installation et les améliorations apportées.</p>
+        <a href="https://petanque-plomelin.fr/installation-des-terrains-dans-le-boulodrome/" target="_blank" class="blog-card-link">Lire l'article</a>
+      </div>
+    </div>
+    <div class="blog-card">
+      <img class="blog-card-img" src="https://petanque-plomelin.fr/wp-content/uploads/2025/06/iStock-1200288755.jpg" alt="Article exemple" onerror="this.style.background='var(--creme-fonce)'">
+      <div class="blog-card-body">
+        <div class="blog-date">12 juin 2025</div>
+        <h3>Retour sur notre saison 2025</h3>
+        <p>Résultats, photos, moments marquants : bilan d'une saison riche en émotions et en compétitions.</p>
+        <a href="https://petanque-plomelin.fr/ceci-est-un-exemple-darticle/" target="_blank" class="blog-card-link">Lire l'article</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="background: var(--creme-fonce);">
+  <div class="section-label">Nous rejoindre</div>
+  <h2>Contactez<br><em>le club</em></h2>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <h3>Le bureau</h3>
+      <div class="contact-person">
+        <div class="contact-person-dot"></div>
+        <div>
+          <div class="contact-person-name">Gilles Poulellaouen</div>
+          <div class="contact-person-role">Président</div>
+          <a class="contact-person-tel" href="tel:+33788381286">07 88 38 12 86</a>
+        </div>
+      </div>
+      <div class="contact-person">
+        <div class="contact-person-dot"></div>
+        <div>
+          <div class="contact-person-name">Jean Marc Laskawiec</div>
+          <div class="contact-person-role">Secrétaire</div>
+          <a class="contact-person-tel" href="tel:+33684956151">06 84 95 61 51</a>
+        </div>
+      </div>
+      <div class="contact-person">
+        <div class="contact-person-dot"></div>
+        <div>
+          <div class="contact-person-name">Dominique Goalabre</div>
+          <div class="contact-person-role">Trésorier</div>
+          <a class="contact-person-tel" href="tel:+33607083012">06 07 08 30 12</a>
+        </div>
+      </div>
+      <div class="contact-person">
+        <div class="contact-person-dot"></div>
+        <div>
+          <div class="contact-person-name">Gilles Pellerin</div>
+          <div class="contact-person-role">Administrateur</div>
+          <a class="contact-person-tel" href="tel:+33652124458">06 52 12 44 58</a>
+        </div>
+      </div>
+    </div>
+    <form class="contact-form" onsubmit="handleSubmit(event)">
+      <div class="form-group">
+        <label>Nom et prénom</label>
+        <input type="text" placeholder="Jean Dupont" required>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" placeholder="jean@exemple.fr" required>
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea placeholder="Votre message..." required></textarea>
+      </div>
+      <button type="submit" class="btn-submit">Envoyer le message</button>
+      <div id="form-msg" style="font-size:0.85rem; color: var(--rouge); display:none; margin-top: 8px;"></div>
+    </form>
+  </div>
+</section>
+
+<!-- PARTENAIRES -->
+<div class="partenaires">
+  <h3>Nos partenaires</h3>
+  <div class="partenaires-scroll">
+    <img class="partenaire-logo" src="https://petanque-plomelin.fr/wp-content/uploads/2025/08/Le-pape.jpg" alt="Le Pape">
+    <img class="partenaire-logo" src="https://petanque-plomelin.fr/wp-content/uploads/2025/08/image.jpg" alt="Partenaire">
+    <img class="partenaire-logo" src="https://petanque-plomelin.fr/wp-content/uploads/2025/08/image-1.jpg" alt="Partenaire">
+    <img class="partenaire-logo" src="https://petanque-plomelin.fr/wp-content/uploads/2025/08/image-2.jpg" alt="Partenaire">
+    <img class="partenaire-logo" src="https://petanque-plomelin.fr/wp-content/uploads/2025/08/image-3.jpg" alt="Partenaire">
+    <img class="partenaire-logo" src="https://petanque-plomelin.fr/wp-content/uploads/2025/08/image-4.jpg" alt="Partenaire">
+    <img class="partenaire-logo" src="https://petanque-plomelin.fr/wp-content/uploads/2025/08/image-5.jpg" alt="Partenaire">
+    <img class="partenaire-logo" src="https://petanque-plomelin.fr/wp-content/uploads/2025/08/image-6.jpg" alt="Partenaire">
+    <img class="partenaire-logo" src="https://petanque-plomelin.fr/wp-content/uploads/2025/08/image-7.jpg" alt="Partenaire">
+    <img class="partenaire-logo" src="https://petanque-plomelin.fr/wp-content/uploads/2025/08/image-8.jpg" alt="Partenaire">
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <h3>Pétanque <span>Plomelin</span></h3>
+    <p>Depuis 2015, nous cultivons la tradition et l'esprit de la pétanque en Finistère. Un club ouvert à tous, toute l'année.</p>
+  </div>
+  <div class="footer-links">
+    <h4>Navigation</h4>
+    <ul>
+      <li><a href="#accueil">Accueil</a></li>
+      <li><a href="#propos">À propos</a></li>
+      <li><a href="#matchs">Matchs & Résultats</a></li>
+      <li><a href="#galerie">Galerie</a></li>
+      <li><a href="#blog">Actualités</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+  <div class="footer-links">
+    <h4>Liens utiles</h4>
+    <ul>
+      <li><a href="https://petanque-plomelin.fr/wp-content/uploads/2025/08/Resultats-_Concours-A.pdf" target="_blank">Résultats Concours A</a></li>
+      <li><a href="https://petanque-plomelin.fr/wp-content/uploads/2025/08/Resultats-_Concours-B.pdf" target="_blank">Résultats Concours B</a></li>
+      <li><a href="https://petanque-plomelin.fr/regional-2026/" target="_blank">Régional 2026</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <span>© 2026 Pétanque Plomelin · Tous droits réservés</span>
+  <span>Plomelin, Finistère</span>
+</div>
+
+<!-- TWEAKS PANEL -->
+<div id="tweaks-panel">
+  <h4>Tweaks</h4>
+  <div class="tweak-row">
+    <label>Ambiance</label>
+    <select id="tweak-theme" onchange="applyTheme(this.value)">
+      <option value="rouge-or">Rouge & Or</option>
+      <option value="bleu-bretagne">Bleu Bretagne</option>
+      <option value="vert-nature">Vert Nature</option>
+      <option value="sombre">Sombre & Premium</option>
+    </select>
+  </div>
+  <div class="tweak-row">
+    <label>Police titre</label>
+    <select id="tweak-font" onchange="applyFont(this.value)">
+      <option value="'Playfair Display', serif">Playfair</option>
+      <option value="Georgia, serif">Georgia</option>
+      <option value="'DM Sans', sans-serif">DM Sans</option>
+    </select>
+  </div>
+  <div class="tweak-row">
+    <label>Couleur accent</label>
+    <input type="color" id="tweak-or" value="#C9973A" oninput="applyAccent(this.value)">
+  </div>
+</div>
+
+<script>
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "theme": "rouge-or",
+  "font": "'Playfair Display', serif",
+  "accent": "#C9973A"
+}/*EDITMODE-END*/;
+
+// Nav scroll effect
+window.addEventListener('scroll', () => {
+  document.getElementById('main-nav').classList.toggle('scrolled', window.scrollY > 10);
+});
+
+// Tweaks
+window.addEventListener('message', e => {
+  if (e.data?.type === '__activate_edit_mode') document.getElementById('tweaks-panel').classList.add('open');
+  if (e.data?.type === '__deactivate_edit_mode') document.getElementById('tweaks-panel').classList.remove('open');
+});
+window.parent.postMessage({type: '__edit_mode_available'}, '*');
+
+function applyTheme(t) {
+  const root = document.documentElement;
+  if (t === 'rouge-or') {
+    root.style.setProperty('--rouge', 'oklch(32% 0.13 22)');
+    root.style.setProperty('--rouge-vif', 'oklch(42% 0.18 22)');
+    root.style.setProperty('--or', 'oklch(72% 0.14 62)');
+    root.style.setProperty('--creme', 'oklch(97% 0.015 80)');
+  } else if (t === 'bleu-bretagne') {
+    root.style.setProperty('--rouge', 'oklch(32% 0.14 250)');
+    root.style.setProperty('--rouge-vif', 'oklch(42% 0.18 250)');
+    root.style.setProperty('--or', 'oklch(72% 0.1 90)');
+    root.style.setProperty('--creme', 'oklch(97% 0.01 240)');
+  } else if (t === 'vert-nature') {
+    root.style.setProperty('--rouge', 'oklch(30% 0.1 145)');
+    root.style.setProperty('--rouge-vif', 'oklch(38% 0.14 145)');
+    root.style.setProperty('--or', 'oklch(72% 0.12 88)');
+    root.style.setProperty('--creme', 'oklch(97% 0.01 130)');
+  } else if (t === 'sombre') {
+    root.style.setProperty('--rouge', 'oklch(18% 0.03 40)');
+    root.style.setProperty('--rouge-vif', 'oklch(25% 0.05 40)');
+    root.style.setProperty('--or', 'oklch(80% 0.14 62)');
+    root.style.setProperty('--creme', 'oklch(98% 0.005 80)');
+  }
+  window.parent.postMessage({type:'__edit_mode_set_keys', edits:{theme:t}}, '*');
+}
+function applyFont(f) {
+  document.querySelectorAll('h1,h2,.nav-logo,.footer-brand h3,.match-title,.blog-card h3,.temoignage blockquote').forEach(el => el.style.fontFamily = f);
+  window.parent.postMessage({type:'__edit_mode_set_keys', edits:{font:f}}, '*');
+}
+function applyAccent(c) {
+  // convert hex to css oklch is complex; just set a css var via inline
+  document.documentElement.style.setProperty('--or', c);
+  window.parent.postMessage({type:'__edit_mode_set_keys', edits:{accent:c}}, '*');
+}
+
+// Apply saved tweaks
+applyTheme(TWEAK_DEFAULTS.theme);
+applyFont(TWEAK_DEFAULTS.font);
+document.getElementById('tweak-theme').value = TWEAK_DEFAULTS.theme;
+document.getElementById('tweak-font').value = TWEAK_DEFAULTS.font;
+
+// Form submit
+function handleSubmit(e) {
+  e.preventDefault();
+  const msg = document.getElementById('form-msg');
+  msg.style.display = 'block';
+  msg.textContent = '✓ Message envoyé ! Nous vous répondrons rapidement.';
+  e.target.reset();
+}
+
+// Scroll reveal
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(en => { if (en.isIntersecting) en.target.style.opacity = 1, en.target.style.transform = 'none'; });
+}, { threshold: 0.1 });
+document.querySelectorAll('section, .event-banner').forEach(el => {
+  el.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
+  el.style.opacity = '0'; el.style.transform = 'translateY(20px)';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
