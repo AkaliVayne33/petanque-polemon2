@@ -1,8 +1,5 @@
-# Hébergement Apache : fichiers du dépôt qui ne doivent pas être publics
-<FilesMatch "^(claude\.md|\.gitignore)$">
+# Hébergement Apache : fichiers du dépôt qui ne doivent pas être publics.
+# (La maquette, _sources/ et .limites/ ont leur propre .htaccess « Require all denied ».)
+<FilesMatch "^(claude\.md|\.gitignore|\.secret)$">
   Require all denied
 </FilesMatch>
-# Maquettes de design (images liées à l'ancien site WordPress, contenu non validé) : pas en ligne
-RedirectMatch 404 "^/PETANQUE PLOMELIN design claude/"
-# Le dossier .limites (compteurs anti-spam de mail.php) n'est jamais lisible
-RedirectMatch 404 "^/\.limites/"

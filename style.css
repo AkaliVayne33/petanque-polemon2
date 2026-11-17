@@ -193,7 +193,7 @@ nav ul a.active {
 }
 
 .btn-hero:hover {
-  background: #3a82c4;
+  background: #25588a;
 }
 
 .btn-hero-outline {
@@ -303,7 +303,7 @@ section {
 
 .apropos-stats {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.5rem;
 }
 
@@ -668,7 +668,7 @@ header :focus-visible,
 .avis :focus-visible,
 .page-hero :focus-visible,
 .article-hero :focus-visible,
-footer :focus-visible {
+body > footer :focus-visible {
   outline-color: var(--sable);
 }
 
@@ -758,8 +758,8 @@ footer :focus-visible {
   text-decoration: none;
 }
 
-/* ---- Footer ---- */
-footer {
+/* ---- Footer (celui du site : enfant direct de body, pas les <footer> des avis) ---- */
+body > footer {
   background: var(--bleu);
   color: var(--sable);
   padding: 3rem 2rem 1.5rem;
@@ -821,7 +821,7 @@ footer {
   color: var(--blanc);
 }
 
-footer a {
+body > footer a {
   color: #c8bb96;
 }
 
@@ -924,6 +924,44 @@ footer a {
   background: var(--beige);
 }
 
+/* Lien d'évitement : visible seulement quand il reçoit le focus clavier */
+.lien-evitement {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: 200;
+  background: var(--blanc);
+  color: var(--bleu);
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius);
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+}
+
+.lien-evitement:focus {
+  top: 0.5rem;
+}
+
+/* Sans JavaScript, le menu reste affiché (le bouton burger ne servirait à rien) */
+.no-js .burger {
+  display: none !important;
+}
+
+.no-js nav ul {
+  display: flex !important;
+  position: static;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  padding: 0;
+  background: none;
+}
+
+.no-js nav {
+  height: auto;
+  flex-wrap: wrap;
+  padding: 0.8rem 0;
+  gap: 0.5rem;
+}
+
 /* ---- Responsive ---- */
 @media (max-width: 768px) {
   nav ul {
@@ -981,14 +1019,16 @@ footer a {
   }
 
   .apropos-stats {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .hero {
     padding: 4rem 1.5rem 3.5rem;
     /* 41 Ko au lieu de 224 Ko sur téléphone */
     background: linear-gradient(135deg, rgba(26,58,92,0.88) 0%, rgba(15,37,64,0.92) 100%),
-                url('img/hero-800.webp') center/cover no-repeat;
+                url('img/hero.jpg') center/cover no-repeat;
+    background: linear-gradient(135deg, rgba(26,58,92,0.88) 0%, rgba(15,37,64,0.92) 100%),
+                image-set(url('img/hero-800.webp') type('image/webp') 1x, url('img/hero.webp') type('image/webp') 2x, url('img/hero.jpg') type('image/jpeg')) center/cover no-repeat;
   }
 }
 
@@ -1007,7 +1047,8 @@ footer a {
     gap: 0.45rem;
   }
 
-  section {
+  section,
+  .retour-blog {
     padding-left: 1rem;
     padding-right: 1rem;
   }

@@ -2,6 +2,9 @@
 // script.js — commun à toutes les pages (menu mobile) + formulaire de contact (accueil)
 // ============================================
 
+// JavaScript actif : le menu mobile peut être replié (voir .no-js dans style.css)
+document.documentElement.classList.remove('no-js');
+
 // ---- Menu mobile ----
 (function () {
   var burger = document.getElementById('burger');
@@ -68,7 +71,8 @@
     btn.disabled = true;
     btn.textContent = 'Envoi...';
 
-    fetch('mail.php', { method: 'POST', body: new FormData(form) })
+    // Accept: JSON -> mail.php répond en JSON (sans JavaScript, il renvoie une page lisible)
+    fetch('mail.php', { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
       .then(function (r) { return r.json(); })
       .then(function (data) {
         if (data.ok) {

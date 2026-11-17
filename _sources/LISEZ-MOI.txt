@@ -1,0 +1,4 @@
+Images d'origine (non publiées sur le site) : cartes et logos des partenaires, logos FFPJP / comité
+régional, logo du club, photo du boulodrome. Le site utilise les versions allégées de img/partenaires-web/
+et img/logo-club-96.webp. Pour ajouter un partenaire : déposer sa carte ici, en faire une version WebP
+d'environ 480 px de large dans img/partenaires-web/, puis l'ajouter dans la section Partenaires d'index.html.

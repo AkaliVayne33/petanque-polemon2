@@ -1,12 +1,17 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" class="no-js">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TITRE DE L'ARTICLE — Pétanque Plomelin</title>
   <meta name="description" content="RÉSUMÉ DE L'ARTICLE EN UNE PHRASE (affiché par Google)">
-  <!-- MODÈLE : copier ce fichier sous un nouveau nom (ex. concours-ete-2027.html), remplacer les textes
-       en MAJUSCULES et l'adresse de la balise canonical, puis SUPPRIMER la ligne « robots noindex ». -->
+  <!-- MODÈLE D'ARTICLE. Pour publier un article :
+       1. copier ce fichier sous un nouveau nom (ex. concours-ete-2027.html) ;
+       2. remplacer les textes en MAJUSCULES, l'adresse de la balise canonical et og:url,
+          et la date (texte ET attribut datetime="AAAA-MM-JJ") ;
+       3. SUPPRIMER la ligne « robots noindex » ci-dessous ;
+       4. ajouter une carte pour l'article dans blog/index.html et dans « Dernières nouvelles » de ../index.html ;
+       5. ajouter l'adresse de l'article dans ../sitemap.xml. -->
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#1a3a5c">
   <link rel="canonical" href="https://petanque-plomelin.fr/blog/NOM-DU-FICHIER.html">
@@ -21,6 +26,7 @@
   <link rel="stylesheet" href="../style.css">
 </head>
 <body>
+  <a href="#contenu" class="lien-evitement">Aller au contenu</a>
 
   <!-- ========== HEADER (même menu que l'accueil) ========== -->
   <header>
@@ -40,13 +46,13 @@
     </nav>
   </header>
 
-  <main>
+  <main id="contenu">
 
   <!-- Modifier le titre et la date ici -->
   <div class="article-hero">
     <div class="container">
       <h1>TITRE DE L'ARTICLE</h1>
-      <p class="article-meta">JJ mois AAAA · Catégorie</p>
+      <p class="article-meta"><time datetime="AAAA-MM-JJ">JJ mois AAAA</time> · Catégorie</p>
     </div>
   </div>
 
@@ -68,8 +74,10 @@
     </div>
   </section>
 
-  <div class="retour-blog container">
-    <a href="./" class="lien-lire">← Retour au blog</a>
+  <div class="retour-blog">
+    <div class="container">
+      <a href="./" class="lien-lire">← Retour au blog</a>
+    </div>
   </div>
 
   </main>

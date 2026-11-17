@@ -3,9 +3,13 @@
 // mail.php — Envoi de mail de contact
 // ============================================
 
-// Un avertissement PHP affiché avant le JSON casserait la réponse : on ne les affiche jamais ici
+// Un avertissement PHP affiché avant la réponse la casserait : on ne les affiche jamais ici
 ini_set('display_errors', '0');
-header('Content-Type: application/json; charset=utf-8');
+
+// Le script de la page demande du JSON ; sans JavaScript, le formulaire arrive ici directement
+// et on répond par une petite page lisible avec un lien de retour.
+define('REPONSE_JSON', strpos($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json') !== false);
+header(REPONSE_JSON ? 'Content-Type: application/json; charset=utf-8' : 'Content-Type: text/html; charset=utf-8');
 
 // Adresse qui REÇOIT les messages, et adresse d'expédition (du même domaine, pour ne pas finir en spam)
 define('DESTINATAIRE', 'contact@petanque-plomelin.fr');
@@ -19,7 +23,17 @@ define('MAX_ENVOIS_PAR_HEURE', 5);   // par adresse IP (par bloc /64 en IPv6)
 
 function repondre($ok, $erreur = null, $code = 200) {
     http_response_code($code);
-    echo json_encode($ok ? ['ok' => true] : ['ok' => false, 'erreur' => $erreur]);
+    if (REPONSE_JSON) {
+        echo json_encode($ok ? ['ok' => true] : ['ok' => false, 'erreur' => $erreur]);
+        exit;
+    }
+    $titre = $ok ? 'Message envoyé' : 'Message non envoyé';
+    $texte = $ok ? 'Merci, on vous répondra bientôt.'
+                 : htmlspecialchars($erreur, ENT_QUOTES, 'UTF-8') . '. Vous pouvez aussi écrire à <a href="mailto:' . DESTINATAIRE . '">' . DESTINATAIRE . '</a>.';
+    echo '<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">'
+       . '<meta name="robots" content="noindex"><title>' . $titre . ' — Pétanque Plomelin</title><link rel="stylesheet" href="style.css"></head>'
+       . '<body><main id="contenu" class="article-contenu"><div class="article-corps"><h1>' . $titre . '</h1><p>' . $texte . '</p>'
+       . '<p><a href="./#contact" class="lien-lire">← Retour au site</a></p></div></main></body></html>';
     exit;
 }
 
@@ -28,10 +42,11 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     repondre(false, 'Méthode non autorisée', 405);
 }
 
-// Piège à robots : ce champ est invisible pour un humain. S'il est rempli, c'est un robot :
-// on fait comme si tout allait bien (pour ne pas le renseigner) mais on n'envoie rien.
+// Piège à robots : ce champ est invisible pour un humain. S'il est rempli, c'est presque sûrement un
+// robot : rien n'est envoyé. On le dit (plutôt que de faire semblant), au cas où un outil de
+// remplissage automatique l'aurait rempli pour une vraie personne : elle saura écrire directement.
 if (!empty($_POST['hp_contact'])) {
-    repondre(true);
+    repondre(false, 'Message bloqué par l\'anti-spam');
 }
 
 $brut = [
@@ -69,7 +84,9 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
 
 // ---- Limite d'envois par adresse IP ----
 // Un petit fichier par adresse, verrouillé de la lecture à l'écriture (des envois simultanés passent un
-// par un). Dossier temporaire du serveur, ou à défaut un dossier « .limites » à côté de ce fichier.
+// par un). Dans le dossier privé « .limites » à côté de ce fichier (jamais lisible depuis le web), ou à
+// défaut dans le dossier temporaire du serveur. Le nom du fichier est une empreinte de l'adresse mêlée à
+// un secret propre à ce site : même en voyant les fichiers, on ne peut pas retrouver les adresses IP.
 // (REMOTE_ADDR suppose que l'hébergement transmet la vraie adresse du visiteur, ce qui est le cas
 // d'un hébergement mutualisé classique ; derrière un CDN, tous les visiteurs partageraient la limite.)
 function cle_ip() {
@@ -83,7 +100,7 @@ function cle_ip() {
 }
 
 function dossier_limites() {
-    foreach ([sys_get_temp_dir(), __DIR__ . '/.limites'] as $dossier) {
+    foreach ([__DIR__ . '/.limites', sys_get_temp_dir()] as $dossier) {
         if (!is_dir($dossier)) {
             @mkdir($dossier, 0700, true);
             // dossier dans le site : jamais lisible depuis le web (Apache)
@@ -94,12 +111,23 @@ function dossier_limites() {
     return null;
 }
 
+function secret_limites($dossier) {
+    $fichier = $dossier . '/.secret';
+    $secret = @file_get_contents($fichier);
+    if (!is_string($secret) || strlen($secret) < 32) {
+        $secret = bin2hex(random_bytes(32));
+        @file_put_contents($fichier, $secret, LOCK_EX);
+        @chmod($fichier, 0600);
+    }
+    return $secret;
+}
+
 $dossier = dossier_limites();
-$verrou = $dossier ? @fopen($dossier . '/plomelin-contact-' . hash('sha256', cle_ip()) . '.json', 'c+') : false;
+$verrou = $dossier ? @fopen($dossier . '/plomelin-contact-' . hash_hmac('sha256', cle_ip(), secret_limites($dossier)) . '.json', 'c+') : false;
 if (!$verrou || !flock($verrou, LOCK_EX)) {
     // Impossible de compter les envois : on refuse plutôt que d'ouvrir la porte au spam
     error_log('mail.php : limite d\'envois indisponible (dossier non inscriptible)');
-    repondre(false, 'Envoi momentanément indisponible, écrivez directement à ' . DESTINATAIRE, 503);
+    repondre(false, 'Envoi momentanément indisponible', 503);
 }
 $maintenant = time();
 $lu = json_decode((string) stream_get_contents($verrou), true);
@@ -145,11 +173,10 @@ $headers .= "Content-Type: text/plain; charset=UTF-8\r\n";
 $headers .= "Content-Transfer-Encoding: base64";
 $corpsEncode = chunk_split(base64_encode($corps));
 
-// Envoi. « -f » fixe l'expéditeur d'enveloppe sur le domaine du club (SPF/DMARC) ; certains hébergeurs
-// l'interdisent, d'où le second essai sans.
-$envoye = mail(DESTINATAIRE, $sujet, $corpsEncode, $headers, '-f' . EXPEDITEUR)
-       || mail(DESTINATAIRE, $sujet, $corpsEncode, $headers);
-if ($envoye) {
+// Envoi, en un seul appel (un second essai pourrait envoyer le message deux fois).
+// « -f » fixe l'expéditeur d'enveloppe sur le domaine du club (SPF/DMARC, moins de spam).
+// Si l'hébergeur refuse « -f », l'envoi échoue et la page le dit : retirer alors le 5e paramètre.
+if (mail(DESTINATAIRE, $sujet, $corpsEncode, $headers, '-f' . EXPEDITEUR)) {
     repondre(true);
 }
 repondre(false, 'L\'envoi a échoué', 500);
