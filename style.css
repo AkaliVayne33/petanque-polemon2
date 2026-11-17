@@ -3,6 +3,7 @@
    ============================================ */
 
 :root {
+  --voile-hero: linear-gradient(135deg, rgba(26,58,92,0.88) 0%, rgba(15,37,64,0.92) 100%);
   --bleu:    #1a3a5c;
   --bleu-clair: #2e6da4;
   --beige:   #f5f0e8;
@@ -85,6 +86,9 @@ nav {
   font-weight: bold;
   letter-spacing: 0.03em;
   text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
 }
 
 .logo span {
@@ -92,12 +96,6 @@ nav {
 }
 
 /* Logo du club (Pétanque des Vire-Court) devant le nom */
-.logo {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-}
-
 .logo-img {
   width: 40px;
   height: 40px;
@@ -148,10 +146,10 @@ nav ul a.active {
 
 /* ---- Hero ---- */
 .hero {
-  background: linear-gradient(135deg, rgba(26,58,92,0.88) 0%, rgba(15,37,64,0.92) 100%),
+  background: var(--voile-hero),
               url('img/hero.jpg') center/cover no-repeat;
   /* version WebP allégée (224 Ko au lieu de 632 Ko) pour les navigateurs qui la gèrent */
-  background: linear-gradient(135deg, rgba(26,58,92,0.88) 0%, rgba(15,37,64,0.92) 100%),
+  background: var(--voile-hero),
               image-set(url('img/hero.webp') type('image/webp'), url('img/hero.jpg') type('image/jpeg')) center/cover no-repeat;
   color: var(--blanc);
   text-align: center;
@@ -462,7 +460,6 @@ section {
 /* ---- Avis ---- */
 .avis {
   background: var(--bleu);
-  padding: 4rem 2rem;
 }
 
 .avis .section-titre {
@@ -493,6 +490,10 @@ section {
   color: #f5c842;
   font-size: 1rem;
   letter-spacing: 0.1em;
+}
+
+.avis-card blockquote {
+  flex: 1;
 }
 
 .avis-card p {
@@ -626,7 +627,7 @@ section {
 .form-groupe textarea {
   width: 100%;
   padding: 0.75rem 1rem;
-  border: 1px solid var(--sable);
+  border: 1px solid #8a7d5a;
   border-radius: var(--radius);
   font-family: 'Helvetica Neue', Arial, sans-serif;
   font-size: 0.95rem;
@@ -855,7 +856,6 @@ body > footer a {
 
 .blog-liste {
   background: var(--beige);
-  padding: 4rem 2rem;
 }
 
 .blog-liste-grid {
@@ -963,7 +963,8 @@ body > footer a {
 }
 
 /* ---- Responsive ---- */
-@media (max-width: 768px) {
+/* Menu replié derrière le bouton burger : en dessous de 960 px, les 6 rubriques ne tiennent pas sur une ligne */
+@media (max-width: 960px) {
   nav ul {
     display: none;
     flex-direction: column;
@@ -989,7 +990,9 @@ body > footer a {
   .burger {
     display: flex;
   }
+}
 
+@media (max-width: 768px) {
   .valeurs-grid {
     grid-template-columns: 1fr;
   }
@@ -1024,11 +1027,11 @@ body > footer a {
 
   .hero {
     padding: 4rem 1.5rem 3.5rem;
-    /* 41 Ko au lieu de 224 Ko sur téléphone */
-    background: linear-gradient(135deg, rgba(26,58,92,0.88) 0%, rgba(15,37,64,0.92) 100%),
+    /* téléphone : 41 Ko au lieu de 224 Ko (sous le voile sombre, la différence de netteté ne se voit pas) */
+    background: var(--voile-hero),
                 url('img/hero.jpg') center/cover no-repeat;
-    background: linear-gradient(135deg, rgba(26,58,92,0.88) 0%, rgba(15,37,64,0.92) 100%),
-                image-set(url('img/hero-800.webp') type('image/webp') 1x, url('img/hero.webp') type('image/webp') 2x, url('img/hero.jpg') type('image/jpeg')) center/cover no-repeat;
+    background: var(--voile-hero),
+                image-set(url('img/hero-800.webp') type('image/webp'), url('img/hero.jpg') type('image/jpeg')) center/cover no-repeat;
   }
 }
 

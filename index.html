@@ -2,6 +2,8 @@
 <html lang="fr" class="no-js">
 <head>
   <meta charset="UTF-8">
+  <!-- JavaScript disponible : le menu mobile peut être replié (sans JS, il reste affiché) -->
+  <script>document.documentElement.classList.remove('no-js')</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pétanque Plomelin — Club de pétanque de Plomelin, Bretagne</title>
   <meta name="description" content="Club de pétanque de Plomelin, Finistère. Tournois, actualités, bureau et contact. Ouvert à tous niveaux depuis 1972.">
@@ -147,7 +149,18 @@
     <div class="container">
       <h2 class="section-titre" id="titre-tournois">Prochains tournois</h2>
       <div class="section-trait"></div>
-      <!-- Ajouter ici les tournois de la saison 2027 (un bloc .tournoi-item par date, voir l'historique git pour le modèle) -->
+      <!-- Tournois de la saison : remplacer le bloc « Calendrier 2027 » par un bloc par date, sur ce modèle :
+        <div class="tournoi-item">
+          <div class="tournoi-date">
+            <span class="jour">26</span>
+            <span class="mois">Avr</span>
+          </div>
+          <div class="tournoi-info">
+            <h3>Concours de printemps — Doublettes</h3>
+            <p>Boulodrome de Plomelin · Départ 14h00 · Inscription sur place</p>
+          </div>
+        </div>
+      -->
       <div class="tournoi-liste">
 
         <div class="tournoi-item">
@@ -189,23 +202,29 @@
       <div class="section-trait"></div>
       <div class="avis-grid">
 
-        <blockquote class="avis-card">
+        <figure class="avis-card">
           <div class="avis-etoiles" role="img" aria-label="5 étoiles sur 5">★★★★★</div>
-          <p>« Un club vraiment accueillant, on s'y sent chez soi dès le premier jour. J'habite à Plomelin depuis toujours et c'est une fierté d'y jouer. Les séances du mercredi, c'est sacré ! »</p>
-          <footer class="avis-auteur">— Yannick Le Goff, membre depuis 2018</footer>
-        </blockquote>
+          <blockquote>
+            <p>« Un club vraiment accueillant, on s'y sent chez soi dès le premier jour. J'habite à Plomelin depuis toujours et c'est une fierté d'y jouer. Les séances du mercredi, c'est sacré ! »</p>
+          </blockquote>
+          <figcaption class="avis-auteur">— Yannick Le Goff, membre depuis 2018</figcaption>
+        </figure>
 
-        <blockquote class="avis-card">
+        <figure class="avis-card">
           <div class="avis-etoiles" role="img" aria-label="5 étoiles sur 5">★★★★★</div>
-          <p>« Je suis arrivée sans jamais avoir tenu un cochonnet, et en deux saisons j'ai participé à mon premier concours. L'ambiance est bonne, les anciens prennent le temps d'expliquer. Kenavo les gars ! »</p>
-          <footer class="avis-auteur">— Rozenn Kermarrec, membre depuis 2022</footer>
-        </blockquote>
+          <blockquote>
+            <p>« Je suis arrivée sans jamais avoir tenu un cochonnet, et en deux saisons j'ai participé à mon premier concours. L'ambiance est bonne, les anciens prennent le temps d'expliquer. Kenavo les gars ! »</p>
+          </blockquote>
+          <figcaption class="avis-auteur">— Rozenn Kermarrec, membre depuis 2022</figcaption>
+        </figure>
 
-        <blockquote class="avis-card">
+        <figure class="avis-card">
           <div class="avis-etoiles" role="img" aria-label="5 étoiles sur 5">★★★★★</div>
-          <p>« Le Grand Prix d'été, c'est le rendez-vous de la saison. Des équipes de tout le Finistère, une bonne organisation, et toujours ce repas partagé le soir. Le meilleur club du Pays de Cornouaille. »</p>
-          <footer class="avis-auteur">— Fanch Bourhis, compétiteur à Quimper</footer>
-        </blockquote>
+          <blockquote>
+            <p>« Le Grand Prix d'été, c'est le rendez-vous de la saison. Des équipes de tout le Finistère, une bonne organisation, et toujours ce repas partagé le soir. Le meilleur club du Pays de Cornouaille. »</p>
+          </blockquote>
+          <figcaption class="avis-auteur">— Fanch Bourhis, compétiteur à Quimper</figcaption>
+        </figure>
 
       </div>
     </div>
@@ -381,7 +400,7 @@
 
     </div>
     <div class="footer-bas">
-      &copy; 2026 Pétanque Plomelin — Tous droits réservés
+      &copy; Pétanque Plomelin — Tous droits réservés
     </div>
   </footer>
 

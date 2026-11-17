@@ -91,39 +91,55 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
 // d'un hébergement mutualisé classique ; derrière un CDN, tous les visiteurs partageraient la limite.)
 function cle_ip() {
     $ip = $_SERVER['REMOTE_ADDR'] ?? 'inconnue';
-    // IPv6 : un abonné dispose de tout un bloc /64, on compte donc par bloc
-    if (filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6)) {
-        $bin = inet_pton($ip);
-        if ($bin !== false) return bin2hex(substr($bin, 0, 8));
+    $bin = @inet_pton($ip);
+    if ($bin === false) return $ip;
+    if (strlen($bin) === 16) {
+        // IPv4 écrite en IPv6 (::ffff:1.2.3.4, certains serveurs) : c'est l'adresse IPv4 qui compte
+        if (substr($bin, 0, 12) === str_repeat("\0", 10) . "\xff\xff") return inet_ntop(substr($bin, 12));
+        // IPv6 : un abonné dispose de tout un bloc /64, on compte donc par bloc
+        return bin2hex(substr($bin, 0, 8));
     }
     return $ip;
 }
 
 function dossier_limites() {
     foreach ([__DIR__ . '/.limites', sys_get_temp_dir()] as $dossier) {
-        if (!is_dir($dossier)) {
-            @mkdir($dossier, 0700, true);
-            // dossier dans le site : jamais lisible depuis le web (Apache)
-            if (is_dir($dossier) && $dossier !== sys_get_temp_dir()) @file_put_contents($dossier . '/.htaccess', "Require all denied\n");
+        if (!is_dir($dossier)) @mkdir($dossier, 0700, true);
+        // dossier dans le site : jamais lisible depuis le web (Apache) ; vérifié à chaque fois
+        if (is_dir($dossier) && $dossier !== sys_get_temp_dir() && !file_exists($dossier . '/.htaccess')) {
+            @file_put_contents($dossier . '/.htaccess', "Require all denied\n");
         }
         if (is_dir($dossier) && is_writable($dossier)) return $dossier;
     }
     return null;
 }
 
+/** Secret propre au site, créé une fois (fichier lisible par ce compte seulement). null si impossible. */
 function secret_limites($dossier) {
-    $fichier = $dossier . '/.secret';
-    $secret = @file_get_contents($fichier);
-    if (!is_string($secret) || strlen($secret) < 32) {
-        $secret = bin2hex(random_bytes(32));
-        @file_put_contents($fichier, $secret, LOCK_EX);
-        @chmod($fichier, 0600);
+    $fichier = $dossier . '/plomelin-contact.secret';
+    for ($essai = 0; $essai < 3; $essai++) {
+        $secret = @file_get_contents($fichier);
+        if (is_string($secret) && strlen($secret) === 64) return $secret;
+        // création exclusive (« x ») : deux envois simultanés ne peuvent pas écrire deux secrets
+        $ancien = umask(0077);
+        $f = @fopen($fichier, 'x');
+        umask($ancien);
+        if ($f) {
+            $secret = bin2hex(random_bytes(32));
+            $ok = fwrite($f, $secret) === 64;
+            fclose($f);
+            if ($ok) return $secret;
+            @unlink($fichier);
+            return null;
+        }
+        usleep(50000); // un autre envoi est en train de le créer : on relit
     }
-    return $secret;
+    return null;
 }
 
 $dossier = dossier_limites();
-$verrou = $dossier ? @fopen($dossier . '/plomelin-contact-' . hash_hmac('sha256', cle_ip(), secret_limites($dossier)) . '.json', 'c+') : false;
+$secret = $dossier ? secret_limites($dossier) : null;
+$verrou = $secret ? @fopen($dossier . '/plomelin-contact-' . hash_hmac('sha256', cle_ip(), $secret) . '.json', 'c+') : false;
 if (!$verrou || !flock($verrou, LOCK_EX)) {
     // Impossible de compter les envois : on refuse plutôt que d'ouvrir la porte au spam
     error_log('mail.php : limite d\'envois indisponible (dossier non inscriptible)');

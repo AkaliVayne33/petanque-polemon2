@@ -1,5 +1,14 @@
-# Hébergement Apache : fichiers du dépôt qui ne doivent pas être publics.
-# (La maquette, _sources/ et .limites/ ont leur propre .htaccess « Require all denied ».)
-<FilesMatch "^(claude\.md|\.gitignore|\.secret)$">
+# Hébergement Apache : ce qui ne doit pas être public.
+# (La maquette et _sources/ ont aussi leur propre .htaccess « Require all denied ».)
+
+# Fichiers du dépôt
+<FilesMatch "^(claude\.md|\.gitignore|plomelin-contact\.secret)$">
   Require all denied
 </FilesMatch>
+
+# Historique git et compteurs anti-spam de mail.php : jamais servis, même s'ils sont envoyés sur le serveur
+RedirectMatch 404 "/\.(git|limites)(/|$)"
+
+# Pas de liste des fichiers d'un dossier (ex. /img/)
+# Si l'hébergeur affiche « Erreur 500 » après l'envoi de ce fichier, supprimer la ligne suivante.
+Options -Indexes

@@ -2,9 +2,6 @@
 // script.js — commun à toutes les pages (menu mobile) + formulaire de contact (accueil)
 // ============================================
 
-// JavaScript actif : le menu mobile peut être replié (voir .no-js dans style.css)
-document.documentElement.classList.remove('no-js');
-
 // ---- Menu mobile ----
 (function () {
   var burger = document.getElementById('burger');
@@ -37,7 +34,9 @@ document.documentElement.classList.remove('no-js');
   if (!form) return;
   var retour = document.getElementById('form-retour');
   var btn = form.querySelector('button[type=submit]');
-  var CONTACT = 'contact@petanque-plomelin.fr';
+  // Adresse du club : celle du lien mailto de la page (une seule source à modifier, dans le HTML)
+  var lienMail = document.querySelector('a[href^="mailto:"]');
+  var CONTACT = lienMail ? lienMail.getAttribute('href').slice(7) : 'contact@petanque-plomelin.fr';
   var champs = ['nom', 'email', 'message'].map(function (id) { return document.getElementById(id); });
 
   function afficher(type, texte) {
