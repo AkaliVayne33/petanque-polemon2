@@ -34,7 +34,8 @@ function repondre($ok, $erreur = null, $code = 200, $champ = null) {
     echo '<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">'
        . '<meta name="robots" content="noindex"><title>' . $titre . ' — Pétanque Plomelin</title><link rel="stylesheet" href="style.css"></head>'
        . '<body><main id="contenu" class="article-contenu"><div class="article-corps"><h1>' . $titre . '</h1><p>' . $texte . '</p>'
-       . '<p><a href="./#contact" class="lien-lire">← Retour au site</a></p></div></main></body></html>';
+       . ($ok ? '' : '<p>Pour corriger votre message sans le retaper, utilisez le bouton « Retour » de votre navigateur.</p>')
+       . '<p><a href="./" class="lien-lire">← Retour au site</a></p></div></main></body></html>';
     exit;
 }
 
@@ -157,15 +158,21 @@ function secret_limites($dossier) {
     return null;
 }
 
-$dossier = dossier_limites();
-$secret = $dossier ? secret_limites($dossier) : null;
-$compteur = $secret ? $dossier . '/plomelin-contact-' . hash_hmac('sha256', cle_ip(), $secret) . '.json' : null;
-$verrou = ($compteur && fichier_sur($compteur)) ? @fopen($compteur, 'c+') : false;
-if (!$verrou || !flock($verrou, LOCK_EX)) {
-    // Impossible de compter les envois : on refuse plutôt que d'ouvrir la porte au spam
-    error_log('mail.php : limite d\'envois indisponible (dossier non inscriptible)');
+// Impossible de compter les envois : on refuse plutôt que d'ouvrir la porte au spam.
+// Chaque cause a son message dans le journal d'erreurs PHP, pour savoir quoi réparer.
+function indisponible($cause) {
+    error_log('mail.php : formulaire bloqué, ' . $cause);
     repondre(false, 'Envoi momentanément indisponible', 503);
 }
+$dossier = dossier_limites();
+if (!$dossier) indisponible('le dossier .limites ne peut pas être créé ou n\'est pas inscriptible par PHP');
+$secret = secret_limites($dossier);
+if (!$secret) indisponible('.limites/plomelin-contact.secret illisible, appartenant à un autre utilisateur ou impossible à créer (le supprimer)');
+$compteur = $dossier . '/plomelin-contact-' . hash_hmac('sha256', cle_ip(), $secret) . '.json';
+if (!fichier_sur($compteur)) indisponible('compteur ' . basename($compteur) . ' appartenant à un autre utilisateur ou lien symbolique (le supprimer)');
+$verrou = @fopen($compteur, 'c+');
+if (!$verrou) indisponible('impossible d\'ouvrir le compteur ' . basename($compteur));
+if (!flock($verrou, LOCK_EX)) indisponible('impossible de verrouiller le compteur ' . basename($compteur));
 $maintenant = time();
 $lu = json_decode((string) stream_get_contents($verrou), true);
 $envois = is_array($lu) ? array_values(array_filter($lu, function ($t) use ($maintenant) {

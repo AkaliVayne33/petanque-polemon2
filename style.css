@@ -644,7 +644,7 @@ section {
   border: 1px solid #8a7d5a;
   border-radius: var(--radius);
   font-family: 'Helvetica Neue', Arial, sans-serif;
-  font-size: 0.95rem;
+  font-size: 1rem; /* 16 px : sous cette taille, l'iPhone zoome en touchant le champ */
   color: var(--texte);
   background: var(--beige);
   transition: border-color 0.2s;
@@ -1002,8 +1002,9 @@ body > footer a {
 }
 
 /* ---- Responsive ---- */
-/* Menu replié derrière le bouton burger : en dessous de 960 px, les 6 rubriques ne tiennent pas sur une ligne */
-@media (max-width: 960px) {
+/* Menu replié derrière le bouton burger : en dessous d'environ 960 px (+ marge pour la barre de
+   défilement de Windows), les 6 rubriques ne tiennent pas sur une ligne */
+@media (max-width: 1024px) {
   nav ul {
     display: none;
     flex-direction: column;
@@ -1062,10 +1063,6 @@ body > footer a {
     gap: 2rem;
   }
 
-  .apropos-stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .hero {
     padding: 4rem 1.5rem 3.5rem;
     /* téléphone : 41 Ko au lieu de 224 Ko (sous le voile sombre, la différence de netteté ne se voit pas) */
@@ -1096,6 +1093,8 @@ body > footer a {
   }
 
   section,
+  .valeurs,
+  .article-contenu,
   .retour-blog {
     padding-left: 1rem;
     padding-right: 1rem;

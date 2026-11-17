@@ -32,6 +32,8 @@
 (function () {
   var form = document.getElementById('contact-form');
   if (!form) return;
+  // Le script vérifie lui-même (messages clairs) ; sans JavaScript, c'est le navigateur qui vérifie
+  form.noValidate = true;
   var retour = document.getElementById('form-retour');
   var btn = form.querySelector('button[type=submit]');
   // Adresse du club : celle du lien mailto de la page (une seule source à modifier, dans le HTML)
