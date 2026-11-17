@@ -21,10 +21,11 @@ define('MAX_EMAIL', 200);
 define('MAX_MESSAGE', 5000);
 define('MAX_ENVOIS_PAR_HEURE', 5);   // par adresse IP (par bloc /64 en IPv6)
 
-function repondre($ok, $erreur = null, $code = 200) {
+/** $champ : le champ en cause (nom, email, message), pour que la page le signale et y place le curseur. */
+function repondre($ok, $erreur = null, $code = 200, $champ = null) {
     http_response_code($code);
     if (REPONSE_JSON) {
-        echo json_encode($ok ? ['ok' => true] : ['ok' => false, 'erreur' => $erreur]);
+        echo json_encode($ok ? ['ok' => true] : array_filter(['ok' => false, 'erreur' => $erreur, 'champ' => $champ], function ($v) { return $v !== null; }));
         exit;
     }
     $titre = $ok ? 'Message envoyé' : 'Message non envoyé';
@@ -74,12 +75,12 @@ if ($nom === '' || $email === '' || $message === '') {
     repondre(false, 'Champs manquants');
 }
 
-if (mb_strlen($nom) > MAX_NOM || mb_strlen($email) > MAX_EMAIL || mb_strlen($message) > MAX_MESSAGE) {
-    repondre(false, 'Message trop long');
-}
+if (mb_strlen($nom) > MAX_NOM) repondre(false, 'Nom trop long', 200, 'nom');
+if (mb_strlen($email) > MAX_EMAIL) repondre(false, 'Email trop long', 200, 'email');
+if (mb_strlen($message) > MAX_MESSAGE) repondre(false, 'Message trop long', 200, 'message');
 
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-    repondre(false, 'Email invalide');
+    repondre(false, 'Email invalide', 200, 'email');
 }
 
 // ---- Limite d'envois par adresse IP ----
@@ -112,11 +113,21 @@ function dossier_limites() {
     return $dossier;
 }
 
+/**
+ * Utilisateur qui exécute PHP (pas le propriétaire de ce fichier .php, que renvoie getmyuid() :
+ * sur beaucoup d'hébergements ce n'est pas le même). Sans l'extension posix : le propriétaire du
+ * dossier .limites, créé par PHP lui-même.
+ */
+function uid_php() {
+    if (function_exists('posix_geteuid')) return posix_geteuid();
+    return @fileowner(__DIR__ . '/.limites');
+}
+
 /** Fichier à nous et pas un lien symbolique (sinon on refuse de l'utiliser). */
 function fichier_sur($chemin) {
     clearstatcache(true, $chemin);
     if (!file_exists($chemin)) return true;
-    return !is_link($chemin) && fileowner($chemin) === getmyuid();
+    return !is_link($chemin) && fileowner($chemin) === uid_php();
 }
 
 /** Secret propre au site, créé une fois (fichier lisible par ce compte seulement). null si impossible. */
@@ -126,6 +137,9 @@ function secret_limites($dossier) {
         if (!fichier_sur($fichier)) return null;
         $secret = @file_get_contents($fichier);
         if (is_string($secret) && strlen($secret) === 64) return $secret;
+        // fichier vide ou tronqué (envoi interrompu pendant sa création) et assez ancien pour ne pas
+        // être en cours d'écriture : on le recrée, sinon le formulaire resterait bloqué pour toujours
+        if (is_string($secret) && @filemtime($fichier) < time() - 10) @unlink($fichier);
         // création exclusive (« x ») : deux envois simultanés ne peuvent pas écrire deux secrets
         $ancien = umask(0077);
         $f = @fopen($fichier, 'x');
@@ -171,11 +185,10 @@ fflush($verrou);
 flock($verrou, LOCK_UN);
 fclose($verrou);
 
-// Ménage de temps en temps : les fichiers de plus d'une heure ne servent plus
-if (mt_rand(1, 50) === 1) {
-    foreach (glob($dossier . '/plomelin-contact-*.json') ?: [] as $ancien) {
-        if (@filemtime($ancien) < $maintenant - 3600) @unlink($ancien);
-    }
+// Ménage à chaque envoi : les compteurs de plus d'une heure sont supprimés (durée annoncée dans les
+// mentions légales). Le dossier ne contient que les envois de la dernière heure : c'est rapide.
+foreach (glob($dossier . '/plomelin-contact-*.json') ?: [] as $ancien) {
+    if (@filemtime($ancien) < $maintenant - 3600) @unlink($ancien);
 }
 
 // ---- Construction du mail ----

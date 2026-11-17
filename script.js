@@ -38,6 +38,25 @@
   var lienMail = document.querySelector('a[href^="mailto:"]');
   var CONTACT = lienMail ? lienMail.getAttribute('href').slice(7) : 'contact@petanque-plomelin.fr';
   var champs = ['nom', 'email', 'message'].map(function (id) { return document.getElementById(id); });
+  var rempli = function (champ) { return champ.checkValidity() && champ.value.trim() !== ''; };
+
+  function signaler(champ, enErreur) {
+    if (enErreur) {
+      // le lecteur d'écran lit l'explication (#form-retour) en arrivant sur le champ
+      champ.setAttribute('aria-invalid', 'true');
+      champ.setAttribute('aria-describedby', 'form-retour');
+    } else {
+      champ.removeAttribute('aria-invalid');
+      champ.removeAttribute('aria-describedby');
+    }
+  }
+
+  /** Message affiché, puis curseur placé sur le champ en cause (après le message, pour qu'il soit lu). */
+  function erreurSur(champ, texte) {
+    afficher('erreur', texte);
+    signaler(champ, true);
+    setTimeout(function () { champ.focus(); }, 100);
+  }
 
   function afficher(type, texte) {
     retour.className = 'form-message ' + type;
@@ -49,10 +68,7 @@
   // Un champ corrigé n'est plus signalé en erreur
   champs.forEach(function (champ) {
     champ.addEventListener('input', function () {
-      if (champ.checkValidity()) {
-        champ.removeAttribute('aria-invalid');
-        champ.removeAttribute('aria-describedby');
-      }
+      if (rempli(champ)) signaler(champ, false);
     });
   });
 
@@ -61,20 +77,12 @@
 
     // Le formulaire est en "novalidate" : on vérifie ici pour afficher un message clair
     var invalides = champs.filter(function (champ) {
-      var ok = champ.checkValidity() && champ.value.trim() !== '';
-      if (ok) {
-        champ.removeAttribute('aria-invalid');
-        champ.removeAttribute('aria-describedby');
-      } else {
-        // le lecteur d'écran lit l'explication en arrivant sur le champ
-        champ.setAttribute('aria-invalid', 'true');
-        champ.setAttribute('aria-describedby', 'form-retour');
-      }
+      var ok = rempli(champ);
+      signaler(champ, !ok);
       return !ok;
     });
     if (invalides.length) {
-      afficher('erreur', 'Merci de remplir votre nom, un email valide et votre message.');
-      invalides[0].focus();
+      erreurSur(invalides[0], 'Merci de remplir votre nom, un email valide et votre message.');
       return;
     }
 
@@ -91,7 +99,10 @@
         } else {
           // Refus expliqué par le serveur (email invalide, trop de messages…)
           var motif = data.erreur || 'erreur inconnue';
-          afficher('erreur', 'Message non envoyé : ' + motif.charAt(0).toLowerCase() + motif.slice(1) + '. Vous pouvez aussi écrire à ' + CONTACT + '.');
+          var texte = 'Message non envoyé : ' + motif.charAt(0).toLowerCase() + motif.slice(1) + '. Vous pouvez aussi écrire à ' + CONTACT + '.';
+          var champ = data.champ && document.getElementById(data.champ);
+          if (champ) erreurSur(champ, texte);
+          else afficher('erreur', texte);
         }
       })
       .catch(function () {

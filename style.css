@@ -52,6 +52,15 @@ a:hover {
   text-decoration: underline;
 }
 
+/* Liens au milieu d'un texte : soulignés, pour ne pas dépendre de la seule couleur */
+.tournoi-info a,
+.form-mentions a,
+.contact-detail a,
+.article-corps a,
+.footer-bas a {
+  text-decoration: underline;
+}
+
 /* Texte lu par les lecteurs d'écran mais invisible à l'écran */
 .sr-only {
   position: absolute;
@@ -318,7 +327,7 @@ section {
 }
 
 .stat-card .chiffre {
-  font-size: 2.5rem;
+  font-size: clamp(1.6rem, 8vw, 2.5rem);
   font-weight: bold;
   color: var(--bleu);
   display: block;
@@ -638,7 +647,7 @@ section {
   color: var(--texte);
   background: var(--beige);
   transition: border-color 0.2s;
-  outline: none;
+  outline: 2px solid transparent; /* devient visible en mode contraste élevé de Windows */
 }
 
 .form-groupe input:focus,
@@ -690,6 +699,12 @@ body > footer :focus-visible {
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
+}
+
+/* Mode contraste élevé (Windows) : les barres du burger sont des fonds, que ce mode efface */
+@media (forced-colors: active) {
+  .burger span { background: ButtonText; }
+  .burger { border: 1px solid ButtonText; }
 }
 
 .form-message {
@@ -1059,6 +1074,10 @@ body > footer a {
 }
 
 @media (max-width: 420px) {
+  .stat-card {
+    padding: 1rem 0.5rem;
+  }
+
   .bureau-grid {
     grid-template-columns: 1fr;
   }
