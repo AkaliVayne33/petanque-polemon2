@@ -20,6 +20,10 @@
   padding: 0;
 }
 
+html {
+  scroll-padding-top: 76px; /* en-tête collant de 64 px */
+}
+
 body {
   font-family: Georgia, 'Times New Roman', serif;
   color: var(--texte);
@@ -648,6 +652,12 @@ section {
   resize: vertical;
 }
 
+.form-mentions {
+  margin-top: 0.8rem;
+  font-size: 0.8rem;
+  color: var(--gris);
+}
+
 /* Champ piège anti-robots : hors de l'écran (pas display:none, que certains robots détectent) */
 .form-piege {
   position: absolute;
@@ -948,11 +958,22 @@ body > footer a {
 
 .no-js nav ul {
   display: flex !important;
+  flex-direction: row !important;
   position: static;
   flex-wrap: wrap;
   gap: 0.5rem 1rem;
   padding: 0;
   background: none;
+  max-height: none;
+}
+
+.no-js nav ul a {
+  padding: 0;
+  border-bottom: 0;
+}
+
+.no-js header {
+  position: static;
 }
 
 .no-js nav {
@@ -975,6 +996,8 @@ body > footer a {
     right: 0;
     background: var(--bleu);
     padding: 1rem 2rem;
+    max-height: calc(100vh - 64px);
+    overflow-y: auto;
   }
 
   nav ul.open {

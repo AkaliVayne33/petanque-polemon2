@@ -67,7 +67,7 @@ foreach ($brut as $valeur) {
 $nom     = trim(preg_replace('/[\x00-\x1F\x7F]/', ' ', $brut['nom']));
 $email   = trim(preg_replace('/[\x00-\x1F\x7F]/', ' ', $brut['email']));
 $message = str_replace(["\r\n", "\r"], "\n", $brut['message']);
-$message = trim(preg_replace('/[\x00-\x09\x0B-\x1F\x7F]/', '', $message));
+$message = trim(preg_replace('/[\x00-\x08\x0B-\x1F\x7F]/', '', $message)); // tabulations et retours à la ligne gardés
 
 // Validation
 if ($nom === '' || $email === '' || $message === '') {
@@ -84,9 +84,10 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
 
 // ---- Limite d'envois par adresse IP ----
 // Un petit fichier par adresse, verrouillé de la lecture à l'écriture (des envois simultanés passent un
-// par un). Dans le dossier privé « .limites » à côté de ce fichier (jamais lisible depuis le web), ou à
-// défaut dans le dossier temporaire du serveur. Le nom du fichier est une empreinte de l'adresse mêlée à
-// un secret propre à ce site : même en voyant les fichiers, on ne peut pas retrouver les adresses IP.
+// par un). Uniquement dans le dossier privé « .limites » à côté de ce fichier (jamais lisible depuis le
+// web) : pas dans le dossier temporaire du serveur, partagé avec d'autres comptes sur un hébergement
+// mutualisé (ils pourraient y préparer des fichiers piégés). Le nom du fichier est une empreinte de
+// l'adresse mêlée à un secret propre à ce site : même en voyant les fichiers, on ne retrouve pas les IP.
 // (REMOTE_ADDR suppose que l'hébergement transmet la vraie adresse du visiteur, ce qui est le cas
 // d'un hébergement mutualisé classique ; derrière un CDN, tous les visiteurs partageraient la limite.)
 function cle_ip() {
@@ -103,21 +104,26 @@ function cle_ip() {
 }
 
 function dossier_limites() {
-    foreach ([__DIR__ . '/.limites', sys_get_temp_dir()] as $dossier) {
-        if (!is_dir($dossier)) @mkdir($dossier, 0700, true);
-        // dossier dans le site : jamais lisible depuis le web (Apache) ; vérifié à chaque fois
-        if (is_dir($dossier) && $dossier !== sys_get_temp_dir() && !file_exists($dossier . '/.htaccess')) {
-            @file_put_contents($dossier . '/.htaccess', "Require all denied\n");
-        }
-        if (is_dir($dossier) && is_writable($dossier)) return $dossier;
-    }
-    return null;
+    $dossier = __DIR__ . '/.limites';
+    if (!is_dir($dossier)) @mkdir($dossier, 0700, true);
+    if (!is_dir($dossier) || is_link($dossier) || !is_writable($dossier)) return null;
+    // jamais lisible depuis le web (Apache) ; vérifié à chaque fois
+    if (!file_exists($dossier . '/.htaccess')) @file_put_contents($dossier . '/.htaccess', "Require all denied\n");
+    return $dossier;
+}
+
+/** Fichier à nous et pas un lien symbolique (sinon on refuse de l'utiliser). */
+function fichier_sur($chemin) {
+    clearstatcache(true, $chemin);
+    if (!file_exists($chemin)) return true;
+    return !is_link($chemin) && fileowner($chemin) === getmyuid();
 }
 
 /** Secret propre au site, créé une fois (fichier lisible par ce compte seulement). null si impossible. */
 function secret_limites($dossier) {
     $fichier = $dossier . '/plomelin-contact.secret';
     for ($essai = 0; $essai < 3; $essai++) {
+        if (!fichier_sur($fichier)) return null;
         $secret = @file_get_contents($fichier);
         if (is_string($secret) && strlen($secret) === 64) return $secret;
         // création exclusive (« x ») : deux envois simultanés ne peuvent pas écrire deux secrets
@@ -139,7 +145,8 @@ function secret_limites($dossier) {
 
 $dossier = dossier_limites();
 $secret = $dossier ? secret_limites($dossier) : null;
-$verrou = $secret ? @fopen($dossier . '/plomelin-contact-' . hash_hmac('sha256', cle_ip(), $secret) . '.json', 'c+') : false;
+$compteur = $secret ? $dossier . '/plomelin-contact-' . hash_hmac('sha256', cle_ip(), $secret) . '.json' : null;
+$verrou = ($compteur && fichier_sur($compteur)) ? @fopen($compteur, 'c+') : false;
 if (!$verrou || !flock($verrou, LOCK_EX)) {
     // Impossible de compter les envois : on refuse plutôt que d'ouvrir la porte au spam
     error_log('mail.php : limite d\'envois indisponible (dossier non inscriptible)');
@@ -193,6 +200,11 @@ $corpsEncode = chunk_split(base64_encode($corps));
 // « -f » fixe l'expéditeur d'enveloppe sur le domaine du club (SPF/DMARC, moins de spam).
 // Si l'hébergeur refuse « -f », l'envoi échoue et la page le dit : retirer alors le 5e paramètre.
 if (mail(DESTINATAIRE, $sujet, $corpsEncode, $headers, '-f' . EXPEDITEUR)) {
+    if (!REPONSE_JSON) {
+        // Sans JavaScript : redirection vers une page de confirmation (un F5 ne renvoie pas le message)
+        header('Location: merci.html', true, 303);
+        exit;
+    }
     repondre(true);
 }
 repondre(false, 'L\'envoi a échoué', 500);

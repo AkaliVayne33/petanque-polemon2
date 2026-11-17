@@ -9,6 +9,18 @@
 # Historique git et compteurs anti-spam de mail.php : jamais servis, même s'ils sont envoyés sur le serveur
 RedirectMatch 404 "/\.(git|limites)(/|$)"
 
+# Toujours en HTTPS (le formulaire transmet nom et email). Si le site n'a pas encore de certificat
+# HTTPS chez l'hébergeur, supprimer ce bloc, sinon le site devient inaccessible.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} off
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000" env=HTTPS
+</IfModule>
+
 # Pas de liste des fichiers d'un dossier (ex. /img/)
 # Si l'hébergeur affiche « Erreur 500 » après l'envoi de ce fichier, supprimer la ligne suivante.
 Options -Indexes

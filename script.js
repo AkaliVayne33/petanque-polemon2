@@ -41,13 +41,18 @@
 
   function afficher(type, texte) {
     retour.className = 'form-message ' + type;
-    retour.textContent = texte;
+    // vidé puis rempli un instant après : un message identique au précédent est quand même annoncé
+    retour.textContent = '';
+    setTimeout(function () { retour.textContent = texte; }, 50);
   }
 
   // Un champ corrigé n'est plus signalé en erreur
   champs.forEach(function (champ) {
     champ.addEventListener('input', function () {
-      if (champ.checkValidity()) champ.removeAttribute('aria-invalid');
+      if (champ.checkValidity()) {
+        champ.removeAttribute('aria-invalid');
+        champ.removeAttribute('aria-describedby');
+      }
     });
   });
 
@@ -57,8 +62,14 @@
     // Le formulaire est en "novalidate" : on vérifie ici pour afficher un message clair
     var invalides = champs.filter(function (champ) {
       var ok = champ.checkValidity() && champ.value.trim() !== '';
-      if (ok) champ.removeAttribute('aria-invalid');
-      else champ.setAttribute('aria-invalid', 'true');
+      if (ok) {
+        champ.removeAttribute('aria-invalid');
+        champ.removeAttribute('aria-describedby');
+      } else {
+        // le lecteur d'écran lit l'explication en arrivant sur le champ
+        champ.setAttribute('aria-invalid', 'true');
+        champ.setAttribute('aria-describedby', 'form-retour');
+      }
       return !ok;
     });
     if (invalides.length) {
