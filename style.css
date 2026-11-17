@@ -122,6 +122,9 @@ nav ul a.active {
 .hero {
   background: linear-gradient(135deg, rgba(26,58,92,0.88) 0%, rgba(15,37,64,0.92) 100%),
               url('img/hero.jpg') center/cover no-repeat;
+  /* version WebP allégée (224 Ko au lieu de 632 Ko) pour les navigateurs qui la gèrent */
+  background: linear-gradient(135deg, rgba(26,58,92,0.88) 0%, rgba(15,37,64,0.92) 100%),
+              image-set(url('img/hero.webp') type('image/webp'), url('img/hero.jpg') type('image/jpeg')) center/cover no-repeat;
   color: var(--blanc);
   text-align: center;
   padding: 6rem 2rem 5rem;
@@ -627,6 +630,32 @@ section {
 .form-groupe textarea {
   height: 130px;
   resize: vertical;
+}
+
+/* Champ piège anti-robots : hors de l'écran (pas display:none, que certains robots détectent) */
+.form-piege {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* Contour visible pour la navigation au clavier */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--bleu-clair);
+  outline-offset: 2px;
+}
+
+.form-groupe input:focus-visible,
+.form-groupe textarea:focus-visible {
+  box-shadow: 0 0 0 2px var(--bleu-clair);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .galerie-item img { transition: none; }
+  .galerie-item:hover img { transform: none; }
 }
 
 .form-message {

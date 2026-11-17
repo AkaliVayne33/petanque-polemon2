@@ -10,18 +10,20 @@
 <body>
 
   <header>
-    <nav>
+    <nav aria-label="Navigation principale">
       <a href="../index.html" class="logo">Pétanque <span>Plomelin</span></a>
-      <button class="burger" id="burger" aria-label="Menu">
+      <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-menu">
         <span></span><span></span><span></span>
       </button>
       <ul id="nav-menu">
         <li><a href="../index.html">Accueil</a></li>
-        <li><a href="index.html" class="active">Blog</a></li>
+        <li><a href="index.html" class="active" aria-current="page">Blog</a></li>
         <li><a href="../index.html#contact">Contact</a></li>
       </ul>
     </nav>
   </header>
+
+  <main>
 
   <div class="page-hero">
     <div class="container">
@@ -37,27 +39,15 @@
         <div class="blog-card">
           <p class="date-article">8 avril 2026</p>
           <h3>Retour sur le concours de Pâques</h3>
-          <p>Beau soleil, belle ambiance et bonne participation pour cette édition printanière. Résultats et photos.</p>
+          <p>Beau soleil, belle ambiance et bonne participation pour cette édition printanière. Résultats et ambiance.</p>
           <a href="concours-paques-2026.html" class="lien-lire">Lire la suite →</a>
-        </div>
-
-        <div class="blog-card">
-          <p class="date-article">22 mars 2026</p>
-          <h3>Assemblée générale 2026</h3>
-          <p>Compte-rendu de l'AG annuelle, élection du nouveau bureau et programme de la saison.</p>
-          <a href="ag-2026.html" class="lien-lire">Lire la suite →</a>
-        </div>
-
-        <div class="blog-card">
-          <p class="date-article">14 février 2026</p>
-          <h3>Bienvenue aux nouveaux membres</h3>
-          <p>Cette saison, plusieurs nouvelles têtes ont rejoint le club. On les présente !</p>
-          <a href="nouveaux-membres-2026.html" class="lien-lire">Lire la suite →</a>
         </div>
 
       </div>
     </div>
   </section>
+
+  </main>
 
   <footer>
     <p>
@@ -72,7 +62,9 @@
 
   <script>
     document.getElementById('burger').addEventListener('click', function() {
-      document.getElementById('nav-menu').classList.toggle('open');
+      const open = document.getElementById('nav-menu').classList.toggle('open');
+      this.setAttribute('aria-expanded', open);
+      this.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
     });
   </script>
 

@@ -4,14 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TITRE DE L'ARTICLE — Pétanque Plomelin</title>
+  <meta name="description" content="RÉSUMÉ DE L'ARTICLE EN UNE PHRASE (affiché par Google)">
   <link rel="stylesheet" href="../style.css">
 </head>
 <body>
 
   <header>
-    <nav>
+    <nav aria-label="Navigation principale">
       <a href="../index.html" class="logo">Pétanque <span>Plomelin</span></a>
-      <button class="burger" id="burger" aria-label="Menu">
+      <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-menu">
         <span></span><span></span><span></span>
       </button>
       <ul id="nav-menu">
@@ -21,6 +22,8 @@
       </ul>
     </nav>
   </header>
+
+  <main>
 
   <!-- Modifier le titre et la date ici -->
   <div class="article-hero">
@@ -52,6 +55,8 @@
     <a href="index.html" class="lien-lire">← Retour au blog</a>
   </div>
 
+  </main>
+
   <footer>
     <p>
       <strong style="color:#fff;">Pétanque Plomelin</strong><br>
@@ -65,7 +70,9 @@
 
   <script>
     document.getElementById('burger').addEventListener('click', function() {
-      document.getElementById('nav-menu').classList.toggle('open');
+      const open = document.getElementById('nav-menu').classList.toggle('open');
+      this.setAttribute('aria-expanded', open);
+      this.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
     });
   </script>
 
