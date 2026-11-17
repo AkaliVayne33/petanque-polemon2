@@ -1103,24 +1103,19 @@ body > footer a {
 
 /* ---- Anciens navigateurs ----
    Safari avant 14.1 (iOS avant 14.5) ignore « gap » dans les mises en page flex : les barres du burger
-   se collent, les rubriques du menu aussi. Ces navigateurs ne connaissent pas non plus « inset »,
-   apparu en même temps : on s'en sert pour leur donner des marges à la place, sans rien changer ailleurs. */
-@supports not (inset: 0) {
-  .burger span + span { margin-top: 5px; }
-  .logo-img { margin-right: 0.6rem; }
-  nav ul li + li { margin-left: 2rem; }
-  .hero-cta > * { margin: 0.5rem; }
-  .tournoi-item + .tournoi-item { margin-top: 1rem; }
-  .tournoi-date { margin-right: 1.5rem; }
-  .avis-card > * + * { margin-top: 1rem; }
-  .contact-detail > * + * { margin-top: 0.8rem; }
-  .bureau-card > * + * { margin-top: 0.4rem; }
-  .footer-liens li + li { margin-top: 0.5rem; }
-  .no-js nav ul li + li { margin-left: 1rem; }
-}
+   se collent, les rubriques du menu aussi. Un petit test en tête de page ajoute alors la classe
+   « no-flexgap » : ces navigateurs reçoivent des marges à la place (les autres ne sont pas touchés). */
+.no-flexgap .burger span + span { margin-top: 5px; }
+.no-flexgap .logo-img { margin-right: 0.6rem; }
+.no-flexgap nav ul li + li { margin-left: 2rem; }
+.no-flexgap .hero-cta > * { margin: 0.5rem; }
+.no-flexgap .tournoi-item + .tournoi-item { margin-top: 1rem; }
+.no-flexgap .tournoi-date { margin-right: 1.5rem; }
+.no-flexgap .avis-card > * + * { margin-top: 1rem; }
+.no-flexgap .contact-detail > * + * { margin-top: 0.8rem; }
+.no-flexgap .bureau-card > * + * { margin-top: 0.4rem; }
+.no-flexgap .footer-liens li + li { margin-top: 0.5rem; }
 
-@supports not (inset: 0) {
-  @media (max-width: 1024px) {
-    nav ul li + li { margin-left: 0; }
-  }
+@media (max-width: 1024px) {
+  .no-flexgap nav ul li + li { margin-left: 0; }
 }

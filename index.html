@@ -2,8 +2,18 @@
 <html lang="fr" class="no-js">
 <head>
   <meta charset="UTF-8">
-  <!-- JavaScript disponible : le menu mobile peut être replié (sans JS, il reste affiché) -->
-  <script>document.documentElement.classList.remove('no-js')</script>
+  <!-- JavaScript disponible : le menu mobile peut être replié (sans JS, il reste affiché).
+       « no-flexgap » : navigateur qui ignore « gap » en flexbox (Safari avant 14.1), voir la fin de style.css -->
+  <script>(function (h) {
+    h.classList.remove('no-js');
+    var f = document.createElement('div');
+    f.style.cssText = 'display:flex;flex-direction:column;row-gap:1px;position:absolute';
+    f.appendChild(document.createElement('div'));
+    f.appendChild(document.createElement('div'));
+    h.appendChild(f);
+    if (f.scrollHeight !== 1) h.classList.add('no-flexgap');
+    h.removeChild(f);
+  })(document.documentElement)</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pétanque Plomelin — Club de pétanque de Plomelin, Bretagne</title>
   <meta name="description" content="Club de pétanque de Plomelin, Finistère. Tournois, actualités, bureau et contact. Ouvert à tous niveaux depuis 1972.">

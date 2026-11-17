@@ -85,13 +85,12 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
 }
 
 // ---- Limite d'envois par adresse IP ----
-// Un petit fichier par adresse, verrouillé de la lecture à l'écriture (des envois simultanés passent un
-// par un). Uniquement dans le dossier privé « .limites » à côté de ce fichier (jamais lisible depuis le
-// web) : pas dans le dossier temporaire du serveur, partagé avec d'autres comptes sur un hébergement
-// mutualisé (ils pourraient y préparer des fichiers piégés). Le nom du fichier est une empreinte de
-// l'adresse mêlée à un secret propre à ce site : même en voyant les fichiers, on ne retrouve pas les IP.
-// (REMOTE_ADDR suppose que l'hébergement transmet la vraie adresse du visiteur, ce qui est le cas
-// d'un hébergement mutualisé classique ; derrière un CDN, tous les visiteurs partageraient la limite.)
+// Un petit fichier par adresse dans le dossier privé « .limites » à côté de ce fichier (jamais lisible
+// depuis le web, et pas le dossier temporaire du serveur, partagé avec d'autres comptes). Le nom du
+// fichier est une empreinte de l'adresse mêlée à un secret propre au site : les adresses n'y sont pas
+// en clair. Chaque fichier est verrouillé de la lecture à l'écriture : des envois simultanés passent
+// un par un. (REMOTE_ADDR suppose que l'hébergement transmet la vraie adresse du visiteur, ce qui est
+// le cas d'un hébergement mutualisé classique ; derrière un CDN, tous partageraient la même limite.)
 function cle_ip() {
     $ip = $_SERVER['REMOTE_ADDR'] ?? 'inconnue';
     $bin = @inet_pton($ip);
@@ -108,43 +107,23 @@ function cle_ip() {
 function dossier_limites() {
     $dossier = __DIR__ . '/.limites';
     if (!is_dir($dossier)) @mkdir($dossier, 0700, true);
-    if (!is_dir($dossier) || is_link($dossier) || !is_writable($dossier)) return null;
+    if (!is_dir($dossier) || !is_writable($dossier)) return null;
     // jamais lisible depuis le web (Apache) ; vérifié à chaque fois
     if (!file_exists($dossier . '/.htaccess')) @file_put_contents($dossier . '/.htaccess', "Require all denied\n");
     return $dossier;
 }
 
-/**
- * Utilisateur qui exécute PHP (pas le propriétaire de ce fichier .php, que renvoie getmyuid() :
- * sur beaucoup d'hébergements ce n'est pas le même). Sans l'extension posix : le propriétaire du
- * dossier .limites, créé par PHP lui-même.
- */
-function uid_php() {
-    if (function_exists('posix_geteuid')) return posix_geteuid();
-    return @fileowner(__DIR__ . '/.limites');
-}
-
-/** Fichier à nous et pas un lien symbolique (sinon on refuse de l'utiliser). */
-function fichier_sur($chemin) {
-    clearstatcache(true, $chemin);
-    if (!file_exists($chemin)) return true;
-    return !is_link($chemin) && fileowner($chemin) === uid_php();
-}
-
-/** Secret propre au site, créé une fois (fichier lisible par ce compte seulement). null si impossible. */
+/** Secret propre au site, créé une seule fois. null si impossible. */
 function secret_limites($dossier) {
     $fichier = $dossier . '/plomelin-contact.secret';
     for ($essai = 0; $essai < 3; $essai++) {
-        if (!fichier_sur($fichier)) return null;
         $secret = @file_get_contents($fichier);
         if (is_string($secret) && strlen($secret) === 64) return $secret;
-        // fichier vide ou tronqué (envoi interrompu pendant sa création) et assez ancien pour ne pas
-        // être en cours d'écriture : on le recrée, sinon le formulaire resterait bloqué pour toujours
+        // fichier vide ou tronqué (envoi interrompu pendant sa création) et pas en cours d'écriture :
+        // on le recrée, sinon le formulaire resterait bloqué
         if (is_string($secret) && @filemtime($fichier) < time() - 10) @unlink($fichier);
         // création exclusive (« x ») : deux envois simultanés ne peuvent pas écrire deux secrets
-        $ancien = umask(0077);
         $f = @fopen($fichier, 'x');
-        umask($ancien);
         if ($f) {
             $secret = bin2hex(random_bytes(32));
             $ok = fwrite($f, $secret) === 64;
@@ -158,6 +137,36 @@ function secret_limites($dossier) {
     return null;
 }
 
+/** Ouvre et verrouille un compteur. Vérifie qu'il n'a pas été effacé (ménage) pendant l'attente du verrou. */
+function ouvrir_compteur($chemin) {
+    for ($essai = 0; $essai < 3; $essai++) {
+        $f = @fopen($chemin, 'c+');
+        if (!$f) return null;
+        if (!flock($f, LOCK_EX)) { fclose($f); return null; }
+        clearstatcache(true, $chemin);
+        $surDisque = @stat($chemin);
+        if ($surDisque && $surDisque['ino'] === fstat($f)['ino']) return $f;
+        fclose($f); // effacé entre-temps : on rouvre le nouveau
+    }
+    return null;
+}
+
+/** Heures d'envoi de moins d'une heure contenues dans un compteur ouvert. */
+function envois_recents($f, $maintenant) {
+    rewind($f);
+    $lu = json_decode((string) stream_get_contents($f), true);
+    return is_array($lu) ? array_values(array_filter($lu, function ($t) use ($maintenant) {
+        return is_int($t) && $t > $maintenant - 3600;
+    })) : [];
+}
+
+function ecrire_envois($f, $envois) {
+    ftruncate($f, 0);
+    rewind($f);
+    fwrite($f, json_encode($envois));
+    fflush($f);
+}
+
 // Impossible de compter les envois : on refuse plutôt que d'ouvrir la porte au spam.
 // Chaque cause a son message dans le journal d'erreurs PHP, pour savoir quoi réparer.
 function indisponible($cause) {
@@ -167,17 +176,12 @@ function indisponible($cause) {
 $dossier = dossier_limites();
 if (!$dossier) indisponible('le dossier .limites ne peut pas être créé ou n\'est pas inscriptible par PHP');
 $secret = secret_limites($dossier);
-if (!$secret) indisponible('.limites/plomelin-contact.secret illisible, appartenant à un autre utilisateur ou impossible à créer (le supprimer)');
+if (!$secret) indisponible('.limites/plomelin-contact.secret illisible ou impossible à créer (le supprimer)');
 $compteur = $dossier . '/plomelin-contact-' . hash_hmac('sha256', cle_ip(), $secret) . '.json';
-if (!fichier_sur($compteur)) indisponible('compteur ' . basename($compteur) . ' appartenant à un autre utilisateur ou lien symbolique (le supprimer)');
-$verrou = @fopen($compteur, 'c+');
-if (!$verrou) indisponible('impossible d\'ouvrir le compteur ' . basename($compteur));
-if (!flock($verrou, LOCK_EX)) indisponible('impossible de verrouiller le compteur ' . basename($compteur));
+$verrou = ouvrir_compteur($compteur);
+if (!$verrou) indisponible('impossible d\'ouvrir ou de verrouiller le compteur ' . basename($compteur));
 $maintenant = time();
-$lu = json_decode((string) stream_get_contents($verrou), true);
-$envois = is_array($lu) ? array_values(array_filter($lu, function ($t) use ($maintenant) {
-    return is_int($t) && $t > $maintenant - 3600;
-})) : [];
+$envois = envois_recents($verrou, $maintenant);
 if (count($envois) >= MAX_ENVOIS_PAR_HEURE) {
     flock($verrou, LOCK_UN);
     fclose($verrou);
@@ -185,17 +189,24 @@ if (count($envois) >= MAX_ENVOIS_PAR_HEURE) {
 }
 // La tentative compte avant l'envoi (même si mail() échoue) : un robot ne peut pas boucler sur les échecs
 $envois[] = $maintenant;
-ftruncate($verrou, 0);
-rewind($verrou);
-fwrite($verrou, json_encode($envois));
-fflush($verrou);
+ecrire_envois($verrou, $envois);
 flock($verrou, LOCK_UN);
 fclose($verrou);
 
-// Ménage à chaque envoi : les compteurs de plus d'une heure sont supprimés (durée annoncée dans les
-// mentions légales). Le dossier ne contient que les envois de la dernière heure : c'est rapide.
-foreach (glob($dossier . '/plomelin-contact-*.json') ?: [] as $ancien) {
-    if (@filemtime($ancien) < $maintenant - 3600) @unlink($ancien);
+// Ménage à chaque envoi compté : dans tous les compteurs, les heures de plus d'une heure sont effacées,
+// et un compteur vide est supprimé (durée annoncée dans les mentions légales). Un compteur en cours
+// d'utilisation par un autre envoi est laissé tel quel (il sera nettoyé au prochain passage).
+foreach (glob($dossier . '/plomelin-contact-*.json') ?: [] as $fichier) {
+    if ($fichier === $compteur) continue;
+    $f = @fopen($fichier, 'r+');
+    if (!$f) continue;
+    if (flock($f, LOCK_EX | LOCK_NB)) {
+        $restants = envois_recents($f, $maintenant);
+        if ($restants) ecrire_envois($f, $restants);
+        else @unlink($fichier); // sous verrou : un envoi qui attendait ce fichier en rouvrira un neuf
+        flock($f, LOCK_UN);
+    }
+    fclose($f);
 }
 
 // ---- Construction du mail ----
