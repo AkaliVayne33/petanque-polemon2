@@ -1,6 +1,11 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+<!-- MAQUETTE DE DESIGN, PAS LE SITE. Ne pas mettre en ligne telle quelle : les images viennent de l'ancien
+     site WordPress (adresses qui ne répondent plus) et certaines sont des photos de banques d'images
+     (AdobeStock, iStock) ou d'un autre club, sans licence pour le club. Polices chargées chez Google
+     (à héberger soi-même avant publication, RGPD). Le site en ligne est ../index.html. -->
+<meta name="robots" content="noindex, nofollow">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pétanque Plomelin</title>
@@ -387,10 +392,15 @@
     font-size: 0.8rem; padding: 4px 8px; cursor: pointer;
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before { animation: none !important; transition: none !important; }
+  }
+
   /* responsive */
   @media (max-width: 900px) {
     nav { padding: 0 24px; }
-    .nav-links { display: none; }
+    nav { height: auto; flex-wrap: wrap; padding: 12px 24px; gap: 8px; }
+    .nav-links { gap: 16px; flex-wrap: wrap; font-size: 0.85rem; }
     section { padding: 72px 24px; }
     .hero { padding: 0 24px 60px; }
     .about-grid, .contact-grid, .temoignages-grid { grid-template-columns: 1fr; gap: 40px; }
@@ -422,7 +432,7 @@
 <!-- HERO -->
 <header class="hero" id="accueil">
   <div class="hero-bg"></div>
-  <div class="hero-badge">Plomelin, Finistère · Depuis 2015</div>
+  <div class="hero-badge">Plomelin, Finistère · Depuis 1972</div>
   <h1 class="hero-title">Pétanque<br><em>Plomelin</em></h1>
   <div class="hero-rule"></div>
   <p class="hero-sub">Partage, compétition et convivialité sous le signe du cochonnet. Un club pour tous les âges, toutes les saisons.</p>
@@ -449,7 +459,7 @@
   <div class="about-grid">
     <div class="about-text">
       <h2>Une passion,<br><em>une famille</em></h2>
-      <p>Fondé en 2015, le club Pétanque Plomelin réunit des passionnés de tous horizons autour d'un jeu universel. Que vous soyez débutant ou compétiteur chevronné, notre association vous accueille dans une ambiance chaleureuse et conviviale.</p>
+      <p>Fondé en 1972, le club Pétanque des Vire-Court de Plomelin réunit des passionnés de tous horizons autour d'un jeu universel. Que vous soyez débutant ou compétiteur chevronné, notre association vous accueille dans une ambiance chaleureuse et conviviale.</p>
       <p>Nous participons aux championnats départementaux et régionaux, tout en organisant des concours locaux ouverts à tous. Le plaisir du jeu reste notre première valeur.</p>
       <div class="valeurs">
         <div class="valeur">
@@ -478,9 +488,9 @@
     <div class="about-img-wrap">
       <img class="about-img" src="https://petanque-plomelin.fr/wp-content/uploads/2025/06/iStock-1200288755.jpg" alt="Membres du club en action" onerror="this.style.display='none'">
       <div class="about-stats">
-        <div class="stat"><div class="stat-number">2015</div><div class="stat-label">Fondation</div></div>
+        <div class="stat"><div class="stat-number">1972</div><div class="stat-label">Fondation</div></div>
         <div class="stat"><div class="stat-number">33+</div><div class="stat-label">Partenaires</div></div>
-        <div class="stat"><div class="stat-number">2</div><div class="stat-label">Concours / an</div></div>
+        <div class="stat"><div class="stat-number">12</div><div class="stat-label">Tournois / an</div></div>
         <div class="stat"><div class="stat-number">🏆</div><div class="stat-label">Régional 2026</div></div>
       </div>
       <div class="about-img-deco"></div>
@@ -661,19 +671,19 @@
     </div>
     <form class="contact-form" onsubmit="handleSubmit(event)">
       <div class="form-group">
-        <label>Nom et prénom</label>
-        <input type="text" placeholder="Jean Dupont" required>
+        <label for="m-nom">Nom et prénom</label>
+        <input type="text" id="m-nom" name="nom" placeholder="Jean Dupont" required>
       </div>
       <div class="form-group">
-        <label>Email</label>
-        <input type="email" placeholder="jean@exemple.fr" required>
+        <label for="m-email">Email</label>
+        <input type="email" id="m-email" name="email" placeholder="jean@exemple.fr" required>
       </div>
       <div class="form-group">
-        <label>Message</label>
-        <textarea placeholder="Votre message..." required></textarea>
+        <label for="m-message">Message</label>
+        <textarea id="m-message" name="message" placeholder="Votre message..." required></textarea>
       </div>
       <button type="submit" class="btn-submit">Envoyer le message</button>
-      <div id="form-msg" style="font-size:0.85rem; color: var(--rouge); display:none; margin-top: 8px;"></div>
+      <div id="form-msg" role="status" style="font-size:0.85rem; color: var(--rouge); margin-top: 8px;"></div>
     </form>
   </div>
 </section>
@@ -699,7 +709,7 @@
 <footer>
   <div class="footer-brand">
     <h3>Pétanque <span>Plomelin</span></h3>
-    <p>Depuis 2015, nous cultivons la tradition et l'esprit de la pétanque en Finistère. Un club ouvert à tous, toute l'année.</p>
+    <p>Depuis 1972, nous cultivons la tradition et l'esprit de la pétanque en Finistère. Un club ouvert à tous, toute l'année.</p>
   </div>
   <div class="footer-links">
     <h4>Navigation</h4>
@@ -816,12 +826,12 @@ document.getElementById('tweak-font').value = TWEAK_DEFAULTS.font;
 function handleSubmit(e) {
   e.preventDefault();
   const msg = document.getElementById('form-msg');
-  msg.style.display = 'block';
-  msg.textContent = '✓ Message envoyé ! Nous vous répondrons rapidement.';
-  e.target.reset();
+  // Maquette : rien n'est envoyé. Le formulaire réel est celui du site (../index.html -> mail.php).
+  msg.textContent = 'Maquette : ce formulaire n\'envoie rien. Écrivez à contact@petanque-plomelin.fr.';
 }
 
-// Scroll reveal
+// Scroll reveal (sauf si le visiteur a demandé moins d'animations)
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
 const observer = new IntersectionObserver(entries => {
   entries.forEach(en => { if (en.isIntersecting) en.target.style.opacity = 1, en.target.style.transform = 'none'; });
 }, { threshold: 0.1 });
@@ -830,6 +840,7 @@ document.querySelectorAll('section, .event-banner').forEach(el => {
   el.style.opacity = '0'; el.style.transform = 'translateY(20px)';
   observer.observe(el);
 });
+}
 </script>
 </body>
 </html>

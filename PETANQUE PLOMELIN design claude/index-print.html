@@ -1,6 +1,11 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+<!-- MAQUETTE DE DESIGN, PAS LE SITE. Ne pas mettre en ligne telle quelle : les images viennent de l'ancien
+     site WordPress (adresses qui ne répondent plus) et certaines sont des photos de banques d'images
+     (AdobeStock, iStock) ou d'un autre club, sans licence pour le club. Polices chargées chez Google
+     (à héberger soi-même avant publication, RGPD). Le site en ligne est ../index.html. -->
+<meta name="robots" content="noindex, nofollow">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pétanque Plomelin – Version imprimable</title>
@@ -227,7 +232,7 @@
 <div class="page page-hero">
   <div class="hero-img"></div>
   <div class="hero-content">
-    <div class="hero-badge">Plomelin, Finistère · Depuis 2015</div>
+    <div class="hero-badge">Plomelin, Finistère · Depuis 1972</div>
     <h1 class="hero-title">Pétanque<br><em>Plomelin</em></h1>
     <div class="hero-rule"></div>
     <p class="hero-sub">Partage, compétition et convivialité sous le signe du cochonnet. Un club pour tous les âges, toutes les saisons.</p>
@@ -248,7 +253,7 @@
   <h2>Une passion,<br><em>une famille</em></h2>
   <div class="about-grid">
     <div class="about-text">
-      <p>Fondé en 2015, le club Pétanque Plomelin réunit des passionnés de tous horizons autour d'un jeu universel. Que vous soyez débutant ou compétiteur chevronné, notre association vous accueille dans une ambiance chaleureuse et conviviale.</p>
+      <p>Fondé en 1972, le club Pétanque des Vire-Court de Plomelin réunit des passionnés de tous horizons autour d'un jeu universel. Que vous soyez débutant ou compétiteur chevronné, notre association vous accueille dans une ambiance chaleureuse et conviviale.</p>
       <p>Nous participons aux championnats départementaux et régionaux, tout en organisant des concours locaux ouverts à tous. Le plaisir du jeu reste notre première valeur.</p>
       <div class="valeurs">
         <div class="valeur">
@@ -277,9 +282,9 @@
     <div class="about-right">
       <img class="about-img" src="https://petanque-plomelin.fr/wp-content/uploads/2025/06/iStock-1200288755.jpg" alt="Membres du club">
       <div class="about-stats">
-        <div class="stat"><div class="stat-number">2015</div><div class="stat-label">Fondation</div></div>
+        <div class="stat"><div class="stat-number">1972</div><div class="stat-label">Fondation</div></div>
         <div class="stat"><div class="stat-number">33+</div><div class="stat-label">Partenaires</div></div>
-        <div class="stat"><div class="stat-number">2</div><div class="stat-label">Concours / an</div></div>
+        <div class="stat"><div class="stat-number">12</div><div class="stat-label">Tournois / an</div></div>
         <div class="stat"><div class="stat-number">🏆</div><div class="stat-label">Régional 2026</div></div>
       </div>
     </div>
@@ -496,11 +501,8 @@
   </div>
 </div>
 
-<script>
-  // Wait for fonts + images, then print
-  document.fonts.ready.then(() => {
-    setTimeout(() => window.print(), 500);
-  });
-</script>
+<button type="button" onclick="window.print()" class="no-print"
+  style="position:fixed;right:16px;bottom:16px;padding:10px 18px;font:600 14px sans-serif;cursor:pointer">Imprimer</button>
+<style>@media print { .no-print { display: none; } }</style>
 </body>
 </html>

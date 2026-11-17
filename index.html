@@ -13,6 +13,8 @@
   <meta property="og:locale" content="fr_FR">
   <meta property="og:url" content="https://petanque-plomelin.fr/">
   <meta property="og:image" content="https://petanque-plomelin.fr/img/hero.jpg">
+  <link rel="icon" type="image/png" href="img/favicon-48.png">
+  <link rel="apple-touch-icon" href="img/logo-club-180.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -20,15 +22,15 @@
   <!-- ========== HEADER ========== -->
   <header>
     <nav aria-label="Navigation principale">
-      <a href="index.html" class="logo" aria-label="Pétanque Plomelin — accueil">Pétanque <span>Plomelin</span></a>
+      <a href="./" class="logo" aria-label="Pétanque Plomelin — accueil"><img src="img/logo-club-96.webp" alt="" width="40" height="40" class="logo-img">Pétanque <span>Plomelin</span></a>
       <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-menu">
         <span></span><span></span><span></span>
       </button>
       <ul id="nav-menu" role="list">
-        <li><a href="index.html" class="active" aria-current="page">Accueil</a></li>
+        <li><a href="./" class="active" aria-current="page">Accueil</a></li>
         <li><a href="#apropos">Le club</a></li>
         <li><a href="#tournois">Tournois</a></li>
-        <li><a href="#galerie">Galerie</a></li>
+        <li><a href="#partenaires">Partenaires</a></li>
         <li><a href="blog/index.html">Blog</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
@@ -51,8 +53,9 @@
   </section>
 
   <!-- ========== VALEURS ========== -->
-  <section class="valeurs" aria-label="Valeurs du club">
+  <section class="valeurs" aria-labelledby="titre-valeurs">
     <div class="container">
+      <h2 class="sr-only" id="titre-valeurs">Nos valeurs</h2>
       <div class="valeurs-grid">
 
         <div class="valeur-card">
@@ -101,7 +104,7 @@
           <h2 class="section-titre" id="titre-apropos">Le club</h2>
           <div class="section-trait"></div>
           <p>
-            Fondé il y a plus de cinquante ans, le Pétanque Plomelin est un club
+            Fondé en 1972, le club Pétanque des Vire-Court de Plomelin est un club
             ancré dans la vie locale du Finistère. On y accueille aussi bien les
             débutants que les compétiteurs aguerris, dans une ambiance conviviale
             et sans chichi.
@@ -178,49 +181,6 @@
     </div>
   </section>
 
-  <!-- ========== GALERIE ========== -->
-  <section class="galerie" id="galerie" aria-labelledby="titre-galerie">
-    <div class="container">
-      <h2 class="section-titre" id="titre-galerie">Galerie photos</h2>
-      <div class="section-trait"></div>
-      <div class="galerie-grid">
-        <a href="img/galerie/image-1.jpg" class="galerie-item" target="_blank" rel="noopener" aria-label="Photo du club 1"><img src="img/galerie/mini/image-1.webp" alt="Tournoi pétanque Plomelin" loading="lazy" width="400" height="300"></a>
-        <a href="img/galerie/image-2.jpg" class="galerie-item" target="_blank" rel="noopener" aria-label="Photo du club 2"><img src="img/galerie/mini/image-2.webp" alt="Joueurs pétanque Plomelin" loading="lazy" width="400" height="300"></a>
-        <a href="img/galerie/image-3.jpg" class="galerie-item" target="_blank" rel="noopener" aria-label="Photo du club 3"><img src="img/galerie/mini/image-3.webp" alt="Boulodrome Plomelin" loading="lazy" width="400" height="300"></a>
-        <a href="img/galerie/image-4.jpg" class="galerie-item" target="_blank" rel="noopener" aria-label="Photo du club 4"><img src="img/galerie/mini/image-4.webp" alt="Concours pétanque Finistère" loading="lazy" width="400" height="300"></a>
-        <a href="img/galerie/image-5.jpg" class="galerie-item" target="_blank" rel="noopener" aria-label="Photo du club 5"><img src="img/galerie/mini/image-5.webp" alt="Pétanque Plomelin" loading="lazy" width="400" height="300"></a>
-        <a href="img/galerie/image-6.jpg" class="galerie-item" target="_blank" rel="noopener" aria-label="Photo du club 6"><img src="img/galerie/mini/image-6.webp" alt="Pétanque Plomelin" loading="lazy" width="400" height="300"></a>
-        <a href="img/galerie/image-7.jpg" class="galerie-item" target="_blank" rel="noopener" aria-label="Photo du club 7"><img src="img/galerie/mini/image-7.webp" alt="Pétanque Plomelin" loading="lazy" width="400" height="300"></a>
-        <a href="img/galerie/image-8.jpg" class="galerie-item" target="_blank" rel="noopener" aria-label="Photo du club 8"><img src="img/galerie/mini/image-8.webp" alt="Pétanque Plomelin" loading="lazy" width="400" height="300"></a>
-        <a href="img/galerie/image-9.jpg" class="galerie-item" target="_blank" rel="noopener" aria-label="Photo du club 9"><img src="img/galerie/mini/image-9.webp" alt="Pétanque Plomelin" loading="lazy" width="400" height="300"></a>
-        <a href="img/galerie/image-10.jpg" class="galerie-item" target="_blank" rel="noopener" aria-label="Photo du club 10"><img src="img/galerie/mini/image-10.webp" alt="Pétanque Plomelin" loading="lazy" width="400" height="300"></a>
-        <a href="img/galerie/image-11.jpg" class="galerie-item" target="_blank" rel="noopener" aria-label="Photo du club 11"><img src="img/galerie/mini/image-11.webp" alt="Pétanque Plomelin" loading="lazy" width="400" height="300"></a>
-        <a href="img/galerie/image-12.jpg" class="galerie-item" target="_blank" rel="noopener" aria-label="Photo du club 12"><img src="img/galerie/mini/image-12.webp" alt="Pétanque Plomelin" loading="lazy" width="400" height="300"></a>
-        <a href="img/galerie/image-13.jpg" class="galerie-item" target="_blank" rel="noopener" aria-label="Photo du club 13"><img src="img/galerie/mini/image-13.webp" alt="Pétanque Plomelin" loading="lazy" width="400" height="300"></a>
-        <a href="img/galerie/image-14.jpg" class="galerie-item" target="_blank" rel="noopener" aria-label="Photo du club 14"><img src="img/galerie/mini/image-14.webp" alt="Pétanque Plomelin" loading="lazy" width="400" height="300"></a>
-        <a href="img/galerie/image-15.jpg" class="galerie-item" target="_blank" rel="noopener" aria-label="Photo du club 15"><img src="img/galerie/mini/image-15.webp" alt="Pétanque Plomelin" loading="lazy" width="400" height="300"></a>
-        <a href="img/galerie/image-16.jpg" class="galerie-item" target="_blank" rel="noopener" aria-label="Photo du club 16"><img src="img/galerie/mini/image-16.webp" alt="Pétanque Plomelin" loading="lazy" width="400" height="300"></a>
-        <a href="img/galerie/image-17.jpg" class="galerie-item" target="_blank" rel="noopener" aria-label="Photo du club 17"><img src="img/galerie/mini/image-17.webp" alt="Pétanque Plomelin" loading="lazy" width="400" height="300"></a>
-        <a href="img/galerie/image-18.jpg" class="galerie-item" target="_blank" rel="noopener" aria-label="Photo du club 18"><img src="img/galerie/mini/image-18.webp" alt="Pétanque Plomelin" loading="lazy" width="400" height="300"></a>
-        <a href="img/galerie/image-19.jpg" class="galerie-item" target="_blank" rel="noopener" aria-label="Photo du club 19"><img src="img/galerie/mini/image-19.webp" alt="Pétanque Plomelin" loading="lazy" width="400" height="300"></a>
-        <a href="img/galerie/image-20.jpg" class="galerie-item" target="_blank" rel="noopener" aria-label="Photo du club 20"><img src="img/galerie/mini/image-20.webp" alt="Pétanque Plomelin" loading="lazy" width="400" height="300"></a>
-        <a href="img/galerie/image-21.jpg" class="galerie-item" target="_blank" rel="noopener" aria-label="Photo du club 21"><img src="img/galerie/mini/image-21.webp" alt="Pétanque Plomelin" loading="lazy" width="400" height="300"></a>
-        <a href="img/galerie/image-22.jpg" class="galerie-item" target="_blank" rel="noopener" aria-label="Photo du club 22"><img src="img/galerie/mini/image-22.webp" alt="Pétanque Plomelin" loading="lazy" width="400" height="300"></a>
-        <a href="img/galerie/image-23.jpg" class="galerie-item" target="_blank" rel="noopener" aria-label="Photo du club 23"><img src="img/galerie/mini/image-23.webp" alt="Pétanque Plomelin" loading="lazy" width="400" height="300"></a>
-        <a href="img/galerie/image-24.jpg" class="galerie-item" target="_blank" rel="noopener" aria-label="Photo du club 24"><img src="img/galerie/mini/image-24.webp" alt="Pétanque Plomelin" loading="lazy" width="400" height="300"></a>
-        <a href="img/galerie/image-25.jpg" class="galerie-item" target="_blank" rel="noopener" aria-label="Photo du club 25"><img src="img/galerie/mini/image-25.webp" alt="Pétanque Plomelin" loading="lazy" width="400" height="300"></a>
-        <a href="img/galerie/image-26.jpg" class="galerie-item" target="_blank" rel="noopener" aria-label="Photo du club 26"><img src="img/galerie/mini/image-26.webp" alt="Pétanque Plomelin" loading="lazy" width="400" height="300"></a>
-        <a href="img/galerie/image-27.jpg" class="galerie-item" target="_blank" rel="noopener" aria-label="Photo du club 27"><img src="img/galerie/mini/image-27.webp" alt="Pétanque Plomelin" loading="lazy" width="400" height="300"></a>
-        <a href="img/galerie/image-28.jpg" class="galerie-item" target="_blank" rel="noopener" aria-label="Photo du club 28"><img src="img/galerie/mini/image-28.webp" alt="Pétanque Plomelin" loading="lazy" width="400" height="300"></a>
-        <a href="img/galerie/image-29.jpg" class="galerie-item" target="_blank" rel="noopener" aria-label="Photo du club 29"><img src="img/galerie/mini/image-29.webp" alt="Pétanque Plomelin" loading="lazy" width="400" height="300"></a>
-        <a href="img/galerie/image-30.jpg" class="galerie-item" target="_blank" rel="noopener" aria-label="Photo du club 30"><img src="img/galerie/mini/image-30.webp" alt="Pétanque Plomelin" loading="lazy" width="400" height="300"></a>
-        <a href="img/galerie/image-31.jpg" class="galerie-item" target="_blank" rel="noopener" aria-label="Photo du club 31"><img src="img/galerie/mini/image-31.webp" alt="Pétanque Plomelin" loading="lazy" width="400" height="300"></a>
-        <a href="img/galerie/image-32.jpg" class="galerie-item" target="_blank" rel="noopener" aria-label="Photo du club 32"><img src="img/galerie/mini/image-32.webp" alt="Pétanque Plomelin" loading="lazy" width="400" height="300"></a>
-        <a href="img/galerie/image-33.jpg" class="galerie-item" target="_blank" rel="noopener" aria-label="Photo du club 33"><img src="img/galerie/mini/image-33.webp" alt="Pétanque Plomelin" loading="lazy" width="400" height="300"></a>
-      </div>
-    </div>
-  </section>
-
   <!-- ========== AVIS ========== -->
   <section class="avis" aria-labelledby="titre-avis">
     <div class="container">
@@ -229,19 +189,19 @@
       <div class="avis-grid">
 
         <blockquote class="avis-card">
-          <div class="avis-etoiles" aria-label="5 étoiles">★★★★★</div>
+          <div class="avis-etoiles" role="img" aria-label="5 étoiles sur 5">★★★★★</div>
           <p>« Un club vraiment accueillant, on s'y sent chez soi dès le premier jour. J'habite à Plomelin depuis toujours et c'est une fierté d'y jouer. Les séances du mercredi, c'est sacré ! »</p>
           <footer class="avis-auteur">— Yannick Le Goff, membre depuis 2018</footer>
         </blockquote>
 
         <blockquote class="avis-card">
-          <div class="avis-etoiles" aria-label="5 étoiles">★★★★★</div>
+          <div class="avis-etoiles" role="img" aria-label="5 étoiles sur 5">★★★★★</div>
           <p>« Je suis arrivée sans jamais avoir tenu un cochonnet, et en deux saisons j'ai participé à mon premier concours. L'ambiance est bonne, les anciens prennent le temps d'expliquer. Kenavo les gars ! »</p>
           <footer class="avis-auteur">— Rozenn Kermarrec, membre depuis 2022</footer>
         </blockquote>
 
         <blockquote class="avis-card">
-          <div class="avis-etoiles" aria-label="5 étoiles">★★★★★</div>
+          <div class="avis-etoiles" role="img" aria-label="5 étoiles sur 5">★★★★★</div>
           <p>« Le Grand Prix d'été, c'est le rendez-vous de la saison. Des équipes de tout le Finistère, une bonne organisation, et toujours ce repas partagé le soir. Le meilleur club du Pays de Cornouaille. »</p>
           <footer class="avis-auteur">— Fanch Bourhis, compétiteur à Quimper</footer>
         </blockquote>
@@ -251,34 +211,55 @@
   </section>
 
   <!-- ========== PARTENAIRES ========== -->
+  <!-- Logos : img/partenaires/web/ (versions légères générées depuis img/galerie/ et img/partenaires/) -->
   <section class="partenaires" id="partenaires" aria-labelledby="titre-partenaires">
     <div class="container">
       <p class="partenaires-label">Ils nous accompagnent</p>
       <h2 class="section-titre" id="titre-partenaires">Nos partenaires</h2>
       <div class="section-trait"></div>
-      <div class="partenaires-grid">
-        <div class="partenaire-item">
-          <img src="img/partenaires/le-pape.jpg" alt="Le Pape" loading="lazy" width="200" height="120">
-        </div>
-        <div class="partenaire-item">
-          <img src="img/partenaires/partenaire.jpg" alt="Partenaire" loading="lazy" width="200" height="120">
-        </div>
-        <div class="partenaire-item">
-          <img src="img/partenaires/gogen.jpg" alt="GoGen" loading="lazy" width="200" height="120">
-        </div>
-        <div class="partenaire-item">
-          <img src="img/partenaires/hn.jpg" alt="H&amp;N Bâtiment" loading="lazy" width="200" height="120">
-        </div>
-        <div class="partenaire-item">
-          <img src="img/partenaires/la-terrasse.jpg" alt="La Terrasse" loading="lazy" width="200" height="120">
-        </div>
-        <div class="partenaire-item">
-          <img src="img/logo-crb.jpg" alt="Logo CRB" loading="lazy" width="200" height="120">
-        </div>
-        <div class="partenaire-item">
-          <img src="img/logo-ffpjp.jpg" alt="FFPJP" loading="lazy" width="200" height="120">
-        </div>
-      </div>
+      <p class="partenaires-intro">Merci aux 35 entreprises et commerces qui soutiennent le club.</p>
+      <ul class="partenaires-grid" role="list">
+        <li class="partenaire-item"><img src="img/partenaires/web/le-pape-travaux-publics.webp" alt="Le Pape – Travaux publics" loading="lazy" decoding="async" width="480" height="192"></li>
+        <li class="partenaire-item"><img src="img/partenaires/web/le-bihan-cornouaille.webp" alt="Le Bihan Cornouaille" loading="lazy" decoding="async" width="480" height="192"></li>
+        <li class="partenaire-item"><img src="img/partenaires/web/l-escale.webp" alt="L&#x27;Escale" loading="lazy" decoding="async" width="480" height="192"></li>
+        <li class="partenaire-item"><img src="img/partenaires/web/mecaburo.webp" alt="Mécaburo" loading="lazy" decoding="async" width="480" height="192"></li>
+        <li class="partenaire-item"><img src="img/partenaires/web/arnaud-nizac-couverture-zinguerie.webp" alt="Arnaud Nizac – Couverture, zinguerie" loading="lazy" decoding="async" width="480" height="192"></li>
+        <li class="partenaire-item"><img src="img/partenaires/web/distillerie-des-menhirs.webp" alt="Distillerie des Menhirs" loading="lazy" decoding="async" width="480" height="192"></li>
+        <li class="partenaire-item"><img src="img/partenaires/web/pano-sign-service.webp" alt="Pano Sign&#x27;Service" loading="lazy" decoding="async" width="480" height="192"></li>
+        <li class="partenaire-item"><img src="img/partenaires/web/pierre-calvez-eleveur-charcutier.webp" alt="Pierre Calvez – Éleveur, charcutier traiteur" loading="lazy" decoding="async" width="480" height="192"></li>
+        <li class="partenaire-item"><img src="img/partenaires/web/ribeiro-maconnerie.webp" alt="Ribeiro Maçonnerie" loading="lazy" decoding="async" width="480" height="192"></li>
+        <li class="partenaire-item"><img src="img/partenaires/web/rodriguez-gego.webp" alt="Rodriguez Gégo" loading="lazy" decoding="async" width="480" height="192"></li>
+        <li class="partenaire-item"><img src="img/partenaires/web/sans-souci-bar-restaurant.webp" alt="Sans Souci – Bar, restaurant" loading="lazy" decoding="async" width="480" height="192"></li>
+        <li class="partenaire-item"><img src="img/partenaires/web/gwenael-seznec-maconnerie.webp" alt="Gwénaël Seznec – Maçonnerie" loading="lazy" decoding="async" width="480" height="192"></li>
+        <li class="partenaire-item"><img src="img/partenaires/web/sinquin-couverture.webp" alt="Sinquin Couverture" loading="lazy" decoding="async" width="480" height="192"></li>
+        <li class="partenaire-item"><img src="img/partenaires/web/le-sirocco-bar-tabac.webp" alt="Le Sirocco – Bar-tabac, restaurant" loading="lazy" decoding="async" width="480" height="192"></li>
+        <li class="partenaire-item"><img src="img/partenaires/web/ti-castel-plomelin.webp" alt="Ti Castel Plomelin" loading="lazy" decoding="async" width="480" height="192"></li>
+        <li class="partenaire-item"><img src="img/partenaires/web/ty-grill-et-mezze.webp" alt="Ty Grill &amp; Mezze" loading="lazy" decoding="async" width="480" height="192"></li>
+        <li class="partenaire-item"><img src="img/partenaires/web/bara-pizza.webp" alt="Bara Pizza" loading="lazy" decoding="async" width="480" height="192"></li>
+        <li class="partenaire-item"><img src="img/partenaires/web/bellocq-paysages.webp" alt="Bellocq Paysages" loading="lazy" decoding="async" width="480" height="192"></li>
+        <li class="partenaire-item"><img src="img/partenaires/web/le-bistrot-d-antan.webp" alt="Le Bistrot d&#x27;Antan" loading="lazy" decoding="async" width="480" height="192"></li>
+        <li class="partenaire-item"><img src="img/partenaires/web/bretagne-buro.webp" alt="Bretagne Buro" loading="lazy" decoding="async" width="480" height="192"></li>
+        <li class="partenaire-item"><img src="img/partenaires/web/stephane-bronnec-isolation-plafonds.webp" alt="Stéphane Bronnec – Isolation, plafonds" loading="lazy" decoding="async" width="480" height="192"></li>
+        <li class="partenaire-item"><img src="img/partenaires/web/carpe-diem-restaurant.webp" alt="Carpe Diem – Restaurant" loading="lazy" decoding="async" width="480" height="192"></li>
+        <li class="partenaire-item"><img src="img/partenaires/web/trecobat-quimper.webp" alt="Trecobat Quimper" loading="lazy" decoding="async" width="480" height="192"></li>
+        <li class="partenaire-item"><img src="img/partenaires/web/cgpa-promotion.webp" alt="CGPA Promotion" loading="lazy" decoding="async" width="480" height="192"></li>
+        <li class="partenaire-item"><img src="img/partenaires/web/comptoir-du-pneu-29.webp" alt="Comptoir du Pneu 29" loading="lazy" decoding="async" width="480" height="192"></li>
+        <li class="partenaire-item"><img src="img/partenaires/web/courbe.webp" alt="Courbe" loading="lazy" decoding="async" width="480" height="192"></li>
+        <li class="partenaire-item"><img src="img/partenaires/web/le-gentilhomme.webp" alt="Le Gentilhomme" loading="lazy" decoding="async" width="480" height="192"></li>
+        <li class="partenaire-item"><img src="img/partenaires/web/le-gibus-bar-restaurant.webp" alt="Le Gibus – Bar, restaurant" loading="lazy" decoding="async" width="480" height="192"></li>
+        <li class="partenaire-item"><img src="img/partenaires/web/g-n-s-entreprise.webp" alt="G.N.S. – Entreprise de bâtiment" loading="lazy" decoding="async" width="480" height="192"></li>
+        <li class="partenaire-item"><img src="img/partenaires/web/gogen.webp" alt="GoGen" loading="lazy" decoding="async" width="480" height="192"></li>
+        <li class="partenaire-item"><img src="img/partenaires/web/hetn-maconnerie-generale.webp" alt="H&amp;N – Maçonnerie générale" loading="lazy" decoding="async" width="480" height="192"></li>
+        <li class="partenaire-item"><img src="img/partenaires/web/la-terrasse.webp" alt="La Terrasse" loading="lazy" decoding="async" width="480" height="192"></li>
+        <li class="partenaire-item"><img src="img/partenaires/web/l-alkekenge-bar-tabac.webp" alt="L&#x27;Alkékenge – Bar, tabac, presse" loading="lazy" decoding="async" width="480" height="192"></li>
+        <li class="partenaire-item"><img src="img/partenaires/web/yannick-lambert-couverture.webp" alt="Yannick Lambert – Couverture" loading="lazy" decoding="async" width="480" height="192"></li>
+        <li class="partenaire-item"><img src="img/partenaires/web/l-atlas-kebab.webp" alt="L&#x27;Atlas Kebab" loading="lazy" decoding="async" width="480" height="192"></li>
+      </ul>
+      <h3 class="affiliations-titre">Affiliations</h3>
+      <ul class="affiliations" role="list">
+        <li class="affiliation-item"><img src="img/partenaires/web/federation-francaise-de-petanque.webp" alt="Fédération Française de Pétanque et Jeu Provençal" loading="lazy" decoding="async" width="204" height="240"></li>
+        <li class="affiliation-item"><img src="img/partenaires/web/comite-regional-de-bretagne.webp" alt="Comité régional de Bretagne FFPJP" loading="lazy" decoding="async" width="209" height="240"></li>
+      </ul>
     </div>
   </section>
 
@@ -339,25 +320,25 @@
         <div class="bureau-card">
           <span class="bureau-role">Président</span>
           <strong class="bureau-nom">Gilles Poulellaouen</strong>
-          <a href="tel:0788381286" class="bureau-tel">07 88 38 12 86</a>
+          <a href="tel:+33788381286" class="bureau-tel">07 88 38 12 86</a>
         </div>
 
         <div class="bureau-card">
           <span class="bureau-role">Secrétaire</span>
           <strong class="bureau-nom">Jean-Marc Laskawiec</strong>
-          <a href="tel:0684956151" class="bureau-tel">06 84 95 61 51</a>
+          <a href="tel:+33684956151" class="bureau-tel">06 84 95 61 51</a>
         </div>
 
         <div class="bureau-card">
           <span class="bureau-role">Trésorier</span>
           <strong class="bureau-nom">Dominique Goalabre</strong>
-          <a href="tel:0607083012" class="bureau-tel">06 07 08 30 12</a>
+          <a href="tel:+33607083012" class="bureau-tel">06 07 08 30 12</a>
         </div>
 
         <div class="bureau-card">
           <span class="bureau-role">Administrateur</span>
           <strong class="bureau-nom">Gilles Pellerin</strong>
-          <a href="tel:0652124458" class="bureau-tel">06 52 12 44 58</a>
+          <a href="tel:+33652124458" class="bureau-tel">06 52 12 44 58</a>
         </div>
 
       </div>
@@ -378,10 +359,10 @@
       <div class="footer-col">
         <p class="footer-titre">Navigation</p>
         <ul class="footer-liens">
-          <li><a href="index.html">Accueil</a></li>
+          <li><a href="./">Accueil</a></li>
           <li><a href="#apropos">Le club</a></li>
           <li><a href="#tournois">Tournois</a></li>
-          <li><a href="#galerie">Galerie</a></li>
+          <li><a href="#partenaires">Partenaires</a></li>
           <li><a href="blog/index.html">Blog</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
@@ -403,68 +384,7 @@
     </div>
   </footer>
 
-  <script>
-    // Burger menu
-    const burger = document.getElementById('burger');
-    const navMenu = document.getElementById('nav-menu');
-    function setMenu(open) {
-      navMenu.classList.toggle('open', open);
-      burger.setAttribute('aria-expanded', open);
-      burger.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
-    }
-    burger.addEventListener('click', function() {
-      setMenu(!navMenu.classList.contains('open'));
-    });
-    // Sur mobile, le menu se referme quand on choisit une rubrique
-    navMenu.querySelectorAll('a').forEach(function(a) {
-      a.addEventListener('click', function() { setMenu(false); });
-    });
-
-    // Formulaire AJAX
-    document.getElementById('contact-form').addEventListener('submit', function(e) {
-      e.preventDefault();
-      const form = this;
-      const retour = document.getElementById('form-retour');
-      const btn = form.querySelector('button[type=submit]');
-
-      // Le formulaire est en "novalidate" : on vérifie ici pour afficher un message clair
-      if (!form.checkValidity()) {
-        retour.className = 'form-message erreur';
-        retour.textContent = 'Merci de remplir votre nom, un email valide et votre message.';
-        return;
-      }
-
-      btn.disabled = true;
-      btn.textContent = 'Envoi...';
-
-      fetch('mail.php', {
-        method: 'POST',
-        body: new FormData(form)
-      })
-      .then(r => r.json())
-      .then(data => {
-        if (data.ok) {
-          retour.className = 'form-message succes';
-          retour.textContent = 'Message envoyé ! On vous répondra bientôt.';
-          form.reset();
-        } else {
-          // Refus expliqué par le serveur (email invalide, trop de messages…)
-          retour.className = 'form-message erreur';
-          const motif = data.erreur || 'erreur inconnue';
-          retour.textContent = 'Message non envoyé : ' + motif.charAt(0).toLowerCase() + motif.slice(1) + '. Vous pouvez aussi écrire à contact@petanque-plomelin.fr.';
-        }
-      })
-      .catch(() => {
-        // Pas de réponse lisible (réseau coupé, serveur indisponible)
-        retour.className = 'form-message erreur';
-        retour.textContent = 'Oups, le message n\'est pas parti. Réessayez ou écrivez-nous à contact@petanque-plomelin.fr.';
-      })
-      .finally(() => {
-        btn.disabled = false;
-        btn.textContent = 'Envoyer';
-      });
-    });
-  </script>
+  <script src="script.js" defer></script>
 
 </body>
 </html>

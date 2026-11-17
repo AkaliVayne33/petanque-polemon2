@@ -5,20 +5,34 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Blog — Pétanque Plomelin</title>
   <meta name="description" content="Toutes les actualités du club de pétanque de Plomelin.">
+  <meta name="theme-color" content="#1a3a5c">
+  <link rel="canonical" href="https://petanque-plomelin.fr/blog/">
+  <meta property="og:title" content="Blog — Pétanque Plomelin">
+  <meta property="og:description" content="Toutes les actualités du club de pétanque de Plomelin.">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:url" content="https://petanque-plomelin.fr/blog/">
+  <meta property="og:image" content="https://petanque-plomelin.fr/img/hero.jpg">
+  <link rel="icon" type="image/png" href="../img/favicon-48.png">
+  <link rel="apple-touch-icon" href="../img/logo-club-180.png">
   <link rel="stylesheet" href="../style.css">
 </head>
 <body>
 
+  <!-- ========== HEADER (même menu que l'accueil) ========== -->
   <header>
     <nav aria-label="Navigation principale">
-      <a href="../index.html" class="logo">Pétanque <span>Plomelin</span></a>
+      <a href="../" class="logo" aria-label="Pétanque Plomelin — accueil"><img src="../img/logo-club-96.webp" alt="" width="40" height="40" class="logo-img">Pétanque <span>Plomelin</span></a>
       <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-menu">
         <span></span><span></span><span></span>
       </button>
-      <ul id="nav-menu">
-        <li><a href="../index.html">Accueil</a></li>
-        <li><a href="index.html" class="active" aria-current="page">Blog</a></li>
-        <li><a href="../index.html#contact">Contact</a></li>
+      <ul id="nav-menu" role="list">
+        <li><a href="../">Accueil</a></li>
+        <li><a href="../#apropos">Le club</a></li>
+        <li><a href="../#tournois">Tournois</a></li>
+        <li><a href="../#partenaires">Partenaires</a></li>
+        <li><a href="./" class="active" aria-current="page">Blog</a></li>
+        <li><a href="../#contact">Contact</a></li>
       </ul>
     </nav>
   </header>
@@ -32,12 +46,13 @@
     </div>
   </div>
 
-  <section class="blog-liste">
+  <section class="blog-liste" aria-labelledby="titre-articles">
     <div class="container">
+      <h2 class="sr-only" id="titre-articles">Articles</h2>
       <div class="blog-liste-grid">
 
         <div class="blog-card">
-          <p class="date-article">8 avril 2026</p>
+          <p class="date-article"><time datetime="2026-04-08">8 avril 2026</time></p>
           <h3>Retour sur le concours de Pâques</h3>
           <p>Beau soleil, belle ambiance et bonne participation pour cette édition printanière. Résultats et ambiance.</p>
           <a href="concours-paques-2026.html" class="lien-lire">Lire la suite →</a>
@@ -49,24 +64,44 @@
 
   </main>
 
-  <footer>
-    <p>
-      <strong style="color:#fff;">Pétanque Plomelin</strong><br>
-      Boulodrome municipal · 29700 Plomelin · Finistère<br>
-      <a href="mailto:contact@petanque-plomelin.fr">contact@petanque-plomelin.fr</a>
-    </p>
-    <p style="margin-top:1rem; font-size:0.78rem; opacity:0.6;">
+  <!-- ========== FOOTER (même pied de page que l'accueil) ========== -->
+  <footer aria-label="Pied de page">
+    <div class="footer-grid">
+
+      <div class="footer-col">
+        <p class="footer-logo">Pétanque <span>Plomelin</span></p>
+        <p class="footer-desc">Depuis 1972, on cultive la tradition de la pétanque à Plomelin, dans une ambiance conviviale et ouverte à tous.</p>
+      </div>
+
+      <div class="footer-col">
+        <p class="footer-titre">Navigation</p>
+        <ul class="footer-liens">
+          <li><a href="../">Accueil</a></li>
+          <li><a href="../#apropos">Le club</a></li>
+          <li><a href="../#tournois">Tournois</a></li>
+          <li><a href="../#partenaires">Partenaires</a></li>
+          <li><a href="./">Blog</a></li>
+          <li><a href="../#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <p class="footer-titre">Contact</p>
+        <ul class="footer-liens">
+          <li>Boulodrome municipal</li>
+          <li>29700 Plomelin · Finistère</li>
+          <li><a href="mailto:contact@petanque-plomelin.fr">contact@petanque-plomelin.fr</a></li>
+          <li>Mer. &amp; Sam. après-midi</li>
+        </ul>
+      </div>
+
+    </div>
+    <div class="footer-bas">
       &copy; 2026 Pétanque Plomelin — Tous droits réservés
-    </p>
+    </div>
   </footer>
 
-  <script>
-    document.getElementById('burger').addEventListener('click', function() {
-      const open = document.getElementById('nav-menu').classList.toggle('open');
-      this.setAttribute('aria-expanded', open);
-      this.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
-    });
-  </script>
+  <script src="../script.js" defer></script>
 
 </body>
 </html>

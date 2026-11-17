@@ -47,6 +47,19 @@ a:hover {
   text-decoration: underline;
 }
 
+/* Texte lu par les lecteurs d'écran mais invisible à l'écran */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 /* ---- Navigation ---- */
 header {
   background: var(--bleu);
@@ -76,6 +89,21 @@ nav {
 
 .logo span {
   color: var(--sable);
+}
+
+/* Logo du club (Pétanque des Vire-Court) devant le nom */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.logo-img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--blanc);
+  flex-shrink: 0;
 }
 
 nav ul {
@@ -363,7 +391,7 @@ section {
 
 .blog-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
   gap: 1.5rem;
 }
 
@@ -429,37 +457,6 @@ section {
 .btn:hover {
   background: var(--bleu-clair);
   text-decoration: none;
-}
-
-/* ---- Galerie ---- */
-.galerie {
-  background: var(--blanc);
-}
-
-.galerie-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0.5rem;
-}
-
-.galerie-item {
-  display: block;
-  overflow: hidden;
-  border-radius: var(--radius);
-  aspect-ratio: 4/3;
-  background: var(--beige);
-}
-
-.galerie-item img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-  transition: transform 0.3s;
-}
-
-.galerie-item:hover img {
-  transform: scale(1.04);
 }
 
 /* ---- Avis ---- */
@@ -530,31 +527,49 @@ section {
   margin-bottom: 0.75rem;
 }
 
-.partenaires-grid {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 1.5rem;
-  align-items: center;
+.partenaires-intro {
+  color: var(--gris);
+  margin-bottom: 1.5rem;
 }
 
-.partenaire-item {
+.partenaires-grid,
+.affiliations {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 1rem;
+  align-items: stretch;
+}
+
+.partenaire-item,
+.affiliation-item {
   background: var(--blanc);
   border: 1px solid var(--sable);
   border-radius: var(--radius);
-  padding: 1rem;
+  padding: 0.6rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 90px;
+  min-height: 100px;
 }
 
-.partenaire-item img {
+.partenaire-item img,
+.affiliation-item img {
   max-width: 100%;
-  max-height: 70px;
+  max-height: 84px;
   width: auto;
   height: auto;
   object-fit: contain;
   display: block;
+}
+
+.affiliations-titre {
+  font-size: 1rem;
+  margin: 2rem 0 1rem;
+}
+
+.affiliations {
+  grid-template-columns: repeat(auto-fill, minmax(110px, 140px));
 }
 
 /* ---- Contact ---- */
@@ -648,14 +663,22 @@ button:focus-visible {
   outline-offset: 2px;
 }
 
+header :focus-visible,
+.hero :focus-visible,
+.avis :focus-visible,
+.page-hero :focus-visible,
+.article-hero :focus-visible,
+footer :focus-visible {
+  outline-color: var(--sable);
+}
+
 .form-groupe input:focus-visible,
 .form-groupe textarea:focus-visible {
   box-shadow: 0 0 0 2px var(--bleu-clair);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .galerie-item img { transition: none; }
-  .galerie-item:hover img { transform: none; }
+  * { transition: none !important; }
 }
 
 .form-message {
@@ -664,21 +687,27 @@ button:focus-visible {
   border-radius: var(--radius);
   font-family: 'Helvetica Neue', Arial, sans-serif;
   font-size: 0.9rem;
-  display: none;
+}
+
+.form-message:empty {
+  margin: 0;
+  padding: 0;
+}
+
+.form-groupe [aria-invalid="true"] {
+  border-color: #c62828;
 }
 
 .form-message.succes {
   background: #e8f5e9;
   color: #2e7d32;
   border: 1px solid #a5d6a7;
-  display: block;
 }
 
 .form-message.erreur {
   background: #ffebee;
   color: #c62828;
   border: 1px solid #ef9a9a;
-  display: block;
 }
 
 /* ---- Bureau ---- */
@@ -712,6 +741,7 @@ button:focus-visible {
 }
 
 .bureau-nom {
+  overflow-wrap: anywhere;
   font-size: 1rem;
   color: var(--bleu);
   font-family: Georgia, serif;
@@ -791,11 +821,15 @@ footer {
   color: var(--blanc);
 }
 
+footer a {
+  color: #c8bb96;
+}
+
 .footer-bas {
   max-width: 1100px;
   margin: 1.2rem auto 0;
   font-size: 0.78rem;
-  color: #a89e82;
+  color: #c8bb96;
   text-align: center;
 }
 
@@ -826,7 +860,7 @@ footer {
 
 .blog-liste-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
   gap: 2rem;
 }
 
@@ -922,16 +956,12 @@ footer {
     grid-template-columns: 1fr;
   }
 
-  .galerie-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
   .avis-grid {
     grid-template-columns: 1fr;
   }
 
   .partenaires-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
   }
 
   .bureau-grid {
@@ -945,7 +975,8 @@ footer {
 
   .apropos-grid,
   .contact-grid {
-    grid-template-columns: 1fr;
+    /* minmax(0, 1fr) : la colonne peut rétrécir sous la largeur de son contenu (petits téléphones) */
+    grid-template-columns: minmax(0, 1fr);
     gap: 2rem;
   }
 
@@ -955,5 +986,29 @@ footer {
 
   .hero {
     padding: 4rem 1.5rem 3.5rem;
+    /* 41 Ko au lieu de 224 Ko sur téléphone */
+    background: linear-gradient(135deg, rgba(26,58,92,0.88) 0%, rgba(15,37,64,0.92) 100%),
+                url('img/hero-800.webp') center/cover no-repeat;
+  }
+}
+
+@media (max-width: 420px) {
+  .bureau-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* logo + nom + bouton menu tiennent sur 320 px */
+  header {
+    padding: 0 1rem;
+  }
+
+  .logo {
+    font-size: 1.1rem;
+    gap: 0.45rem;
+  }
+
+  section {
+    padding-left: 1rem;
+    padding-right: 1rem;
   }
 }

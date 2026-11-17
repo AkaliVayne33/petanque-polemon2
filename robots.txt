@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /PETANQUE%20PLOMELIN%20design%20claude/
+Disallow: /blog/_MODELE-ARTICLE.html
+
+Sitemap: https://petanque-plomelin.fr/sitemap.xml
