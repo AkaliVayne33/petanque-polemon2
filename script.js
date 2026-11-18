@@ -43,6 +43,24 @@
   var champs = ['nom', 'email', 'message'].map(function (id) { return document.getElementById(id); });
   var rempli = function (champ) { return champ.checkValidity() && champ.value.trim() !== ''; };
 
+  // Hébergement sans PHP (GitHub Pages, fichier ouvert en local) : mail.php ne peut pas envoyer.
+  // Le message s'ouvre alors tout prêt dans la messagerie du visiteur, adressé au club.
+  var SANS_PHP = /\.github\.io$/.test(location.hostname) || location.protocol === 'file:';
+  function ouvrirMessagerie() {
+    var piege = document.getElementById('hp-contact');
+    if (piege && piege.value) return; // robot anti-spam : rien n'est envoyé
+    var nom = champs[0].value.trim(), email = champs[1].value.trim(), message = champs[2].value.trim();
+    var sujet = 'Message du site — ' + nom;
+    var signature = '\n\n— ' + nom + ' (' + email + ')';
+    // les messageries refusent les liens trop longs (environ 2 000 caractères) : message raccourci si besoin
+    var lien = function (texte) { return 'mailto:' + CONTACT + '?subject=' + encodeURIComponent(sujet) + '&body=' + encodeURIComponent(texte + signature); };
+    var texte = message;
+    while (lien(texte).length > 1900 && texte.length > 0) texte = texte.slice(0, Math.floor(texte.length * 0.9));
+    if (texte !== message) texte += ' […] (message raccourci : complétez-le avant l’envoi)';
+    afficher('succes', 'Votre messagerie s’ouvre avec le message prêt : il ne reste qu’à l’envoyer. Rien ne s’ouvre ? Écrivez-nous à ' + CONTACT + '.');
+    window.location.href = lien(texte);
+  }
+
   function signaler(champ, enErreur) {
     if (enErreur) {
       // le lecteur d'écran lit l'explication (#form-retour) en arrivant sur le champ
@@ -91,6 +109,7 @@
       erreurSur(invalides[0], 'Merci de remplir votre nom, un email valide et votre message.');
       return;
     }
+    if (SANS_PHP) { ouvrirMessagerie(); return; }
 
     btn.disabled = true;
     btn.textContent = 'Envoi...';
@@ -104,8 +123,12 @@
 
     // Accept: JSON -> mail.php répond en JSON (sans JavaScript, il renvoie une page lisible)
     fetch('mail.php', { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
-      .then(function (r) { return r.json(); })
+      .then(function (r) {
+        if (r.status === 404 || r.status === 405 || r.status === 501) { ouvrirMessagerie(); return { ok: 'messagerie' }; }
+        return r.json();
+      })
       .then(function (data) {
+        if (data.ok === 'messagerie') return;
         if (data.ok) {
           afficher('succes', 'Message envoyé ! On vous répondra bientôt.');
           form.reset();
